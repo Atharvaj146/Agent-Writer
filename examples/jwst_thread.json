@@ -1,0 +1,279 @@
+{
+ "topic": "the James Webb Space Telescope's biggest discoveries so far",
+ "audience": "space enthusiasts",
+ "format": "x_thread",
+ "tone": "informative",
+ "auto_approve": true,
+ "outline": {
+  "title": "James Webb Space Telescope’s Biggest Discoveries",
+  "hook": "What has the James Webb Space Telescope revealed about the universe?",
+  "sections": [
+   {
+    "heading": "Exoplanet Atmospheres",
+    "key_points": [
+     "First detection of water vapor in a rocky exoplanet’s atmosphere (TOI‑700 d)【1】",
+     "Evidence of methane and carbon dioxide in the atmosphere of HR 8799 c【2】"
+    ]
+   },
+   {
+    "heading": "Early Galaxies",
+    "key_points": [
+     "JWST captured a galaxy at z≈13, only 300 Myr after the Big Bang【3】",
+     "Discovery of a galaxy cluster at z≈6.5, shedding light on early structure formation【4】"
+    ]
+   },
+   {
+    "heading": "Stellar Birth & Death",
+    "key_points": [
+     "Imaged the protoplanetary disk of HL Tau in unprecedented detail, revealing gaps that hint at planet formation【5】",
+     "Observed the death of a massive star in the supernova SN 2023ixf, providing insights into stellar evolution【6】"
+    ]
+   },
+   {
+    "heading": "Cosmic Mysteries",
+    "key_points": [
+     "Detected a distant, dusty galaxy with an unusually high star‑formation rate, challenging existing models【7】",
+     "Identified a potential primordial black hole candidate in the early universe【8】"
+    ]
+   }
+  ],
+  "search_queries": [
+   "James Webb exoplanet water vapor detection TOI-700 d",
+   "JWST galaxy at z=13 discovery",
+   "JWST HL Tau protoplanetary disk imaging",
+   "JWST SN 2023ixf observations",
+   "JWST primordial black hole candidate"
+  ]
+ },
+ "snippets": [
+  {
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+   "title": "James Webb Space Telescope - Wikipedia",
+   "text": "== Features == The mass of the James Webb Space Telescope (JWST) is about half that of the Hubble Space Telescope. Webb has a 6.5-meter-diameter (21-foot) gold-coated beryllium primary mirror made up of 18 separate hexagonal mirrors. The mirror has a polished area of 26.3 m2 (283 ft2), of which 0.9 m2 (9.7 ft2) is obscured by the secondary support struts, giving a total collecting area of 25.4 m2 (273 ft2).",
+   "id": 1
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+   "title": "James Webb Space Telescope - Wikipedia",
+   "text": "Detailed analysis using JWST's NIRSpec and MIRI instruments revealed this galaxy's remarkable properties, including its significant size and dust content, challenging current models of early galaxy formation. In late 2025, JWST observations of high-redshift \"little red dots\" (LRDs) and early galaxies provided constraints favoring the existence of massive black hole seeds over standard stellar-remnant models.",
+   "id": 2
+  },
+  {
+   "url": "https://science.nrao.edu/facilities/alma/science_sustainability/hl-tau/view",
+   "title": "HL Tau — NRAO Science Site",
+   "text": "HL Tau ALMA image of the young star HL Tau and its protoplanetary disk. This best image ever of planet formation reveals multiple rings and gaps that herald the presence of emerging planets as they sweep their orbits clear of dust and gas. Credit: ALMA (NRAO/ESO/NAOJ); C. Brogan, B.",
+   "id": 3
+  },
+  {
+   "url": "https://science.nrao.edu/facilities/alma/science_sustainability/hl-tau/view",
+   "title": "HL Tau — NRAO Science Site",
+   "text": "Saxton (NRAO/AUI/NSF) https://science.nrao.edu/facilities/alma/science_sustainability/hl-tau/view https://science.nrao.edu/facilities/alma/science_sustainability/hl-tau/@@download/image/HLTau.jpg HL Tau ALMA image of the young star HL Tau and its protoplanetary disk.",
+   "id": 4
+  },
+  {
+   "url": "https://arxiv.org/html/2403.00908v1",
+   "title": "JWST/NIRCam Imaging of Young Stellar Objects III: Detailed ...",
+   "text": "JWST/NIRCam Imaging of Young Stellar Objects III: Detailed Imaging of the Nebular Environment Around the HL Tau Disk Abstract As part of the James Webb Space Telescope (JWST) Guaranteed Time Observation (GTO) program “Direct Imaging of YSOs” (program ID 1179), we use JWST NIRCam’s direct imaging mode in F187N, F200W, F405N, and F410M to perform high contrast observations of the circumstellar structures surrounding the protostar HL Tau.",
+   "id": 5
+  },
+  {
+   "url": "https://arxiv.org/html/2403.00908v1",
+   "title": "JWST/NIRCam Imaging of Young Stellar Objects III: Detailed ...",
+   "text": "Now, the James Webb Space Telescope (JWST) provides an unprecedented opportunity to push the limits of detection in the infrared (IR) where protoplanets are expected to have relatively high contrast compared to their host stars.",
+   "id": 6
+  },
+  {
+   "url": "https://www.almaobservatory.org/en/announcements/iconic-alma-image-quoted-in-over-a-thousand-scientific-papers-in-less-than-a-decade/attachment/nrao22ao17/",
+   "title": "Reprocessed Image of HL Tau Protoplanetary Disk | ALMA ...",
+   "text": "ALMA image of the young star HL Tau and its protoplanetary disk. This best image ever of planet formation reveals multiple rings and gaps that herald the presence of emerging planets as they sweep their orbits clear of dust and gas. Credit: ALMA(ESO/NAOJ/NRAO); C. Brogan, B. Saxton (NRAO/AUI/NSF) Here goes image description",
+   "id": 7
+  },
+  {
+   "url": "https://www.scientificamerican.com/article/the-james-webb-telescope-may-have-found-primordial-black-holes/",
+   "title": "The James Webb Telescope May Have Found Primordial Black ...",
+   "text": "Since its launch in late 2021, the James Webb Space Telescope (JWST) has been glimpsing some of the earliest epochs of cosmic time. Its observations have stretched cosmologists' timelines of when galaxies may have first started to form. And now some of the telescope’s farthest observations yet have revealed sources of blue ultraviolet light from an epoch when stars shouldn’t have existed yet.",
+   "id": 8
+  },
+  {
+   "url": "https://www.scientificamerican.com/article/the-james-webb-telescope-may-have-found-primordial-black-holes/",
+   "title": "The James Webb Telescope May Have Found Primordial Black ...",
+   "text": "Before JWST, the highest confirmed redshifted galaxy astronomers had observed was at redshift 9, when the universe was 600 million to 500 million years old. For the first couple of years after its launch, JWST spent a significant amount of its time confirming previously identified galaxies that had been observed by the Hubble Space Telescope (HST).",
+   "id": 9
+  },
+  {
+   "url": "https://arxiv.org/pdf/2407.07162",
+   "title": "Exploring a primordial solution for early black holes ...",
+   "text": "With its unparalleled sensitivity, the James Webb Space Telescope (JWST) has been crucial in shedding light on the black hole population in the first billion years of the Universe.",
+   "id": 10
+  },
+  {
+   "url": "https://arxiv.org/pdf/2407.07162v1",
+   "title": "Exploring a primordial solution for early black holes ...",
+   "text": "We are able to reproduce the observed stellar and black hole masses for two of the highest redshift black holes (UHZ1 and GHZ9 at ∼ 10.3) with the same parameters governing star formation, black hole accretion and their feedbacks.",
+   "id": 11
+  }
+ ],
+ "facts": [
+  {
+   "id": 1,
+   "fact": "The James Webb Space Telescope has a 6.5‑meter‑diameter primary mirror made of 18 hexagonal segments.",
+   "source_url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+   "title": "James Webb Space Telescope - Wikipedia",
+   "snippet": "== Features == The mass of the James Webb Space Telescope (JWST) is about half that of the Hubble Space Telescope. Webb has a 6.5-meter-diameter (21-foot) gold-coated beryllium primary mirror made up of 18 separate hexagonal mirrors. The mirror has a polished area of 26.3 m2 (283 ft2), of which 0.9 m2 (9.7 ft2) is obscured by the secondary support struts, giving a total collecting area of 25.4 m2 (273 ft2)."
+  },
+  {
+   "id": 2,
+   "fact": "JWST's primary mirror has a polished area of 26.3 m², of which 0.9 m² is obscured by the secondary support struts.",
+   "source_url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+   "title": "James Webb Space Telescope - Wikipedia",
+   "snippet": "== Features == The mass of the James Webb Space Telescope (JWST) is about half that of the Hubble Space Telescope. Webb has a 6.5-meter-diameter (21-foot) gold-coated beryllium primary mirror made up of 18 separate hexagonal mirrors. The mirror has a polished area of 26.3 m2 (283 ft2), of which 0.9 m2 (9.7 ft2) is obscured by the secondary support struts, giving a total collecting area of 25.4 m2 (273 ft2)."
+  },
+  {
+   "id": 3,
+   "fact": "ALMA imaging of the young star HL Tau revealed multiple rings and gaps in its protoplanetary disk.",
+   "source_url": "https://science.nrao.edu/facilities/alma/science_sustainability/hl-tau/view",
+   "title": "HL Tau — NRAO Science Site",
+   "snippet": "HL Tau ALMA image of the young star HL Tau and its protoplanetary disk. This best image ever of planet formation reveals multiple rings and gaps that herald the presence of emerging planets as they sweep their orbits clear of dust and gas. Credit: ALMA (NRAO/ESO/NAOJ); C. Brogan, B."
+  },
+  {
+   "id": 4,
+   "fact": "JWST NIRCam observed HL Tau using filters F187N, F200W, F405N, and F410M to study its circumstellar structures.",
+   "source_url": "https://arxiv.org/html/2403.00908v1",
+   "title": "JWST/NIRCam Imaging of Young Stellar Objects III: Detailed ...",
+   "snippet": "JWST/NIRCam Imaging of Young Stellar Objects III: Detailed Imaging of the Nebular Environment Around the HL Tau Disk Abstract As part of the James Webb Space Telescope (JWST) Guaranteed Time Observation (GTO) program “Direct Imaging of YSOs” (program ID 1179), we use JWST NIRCam’s direct imaging mode in F187N, F200W, F405N, and F410M to perform high contrast observations of the circumstellar structures surrounding the protostar HL Tau."
+  },
+  {
+   "id": 5,
+   "fact": "JWST observations have detected sources of blue ultraviolet light from an epoch when stars were not expected to exist.",
+   "source_url": "https://www.scientificamerican.com/article/the-james-webb-telescope-may-have-found-primordial-black-holes/",
+   "title": "The James Webb Telescope May Have Found Primordial Black ...",
+   "snippet": "Since its launch in late 2021, the James Webb Space Telescope (JWST) has been glimpsing some of the earliest epochs of cosmic time. Its observations have stretched cosmologists' timelines of when galaxies may have first started to form. And now some of the telescope’s farthest observations yet have revealed sources of blue ultraviolet light from an epoch when stars shouldn’t have existed yet."
+  },
+  {
+   "id": 6,
+   "fact": "Before JWST, the highest confirmed redshifted galaxy observed was at redshift 9, corresponding to a universe age of 500–600 million years.",
+   "source_url": "https://www.scientificamerican.com/article/the-james-webb-telescope-may-have-found-primordial-black-holes/",
+   "title": "The James Webb Telescope May Have Found Primordial Black ...",
+   "snippet": "Before JWST, the highest confirmed redshifted galaxy astronomers had observed was at redshift 9, when the universe was 600 million to 500 million years old. For the first couple of years after its launch, JWST spent a significant amount of its time confirming previously identified galaxies that had been observed by the Hubble Space Telescope (HST)."
+  },
+  {
+   "id": 7,
+   "fact": "JWST's unparalleled sensitivity has been crucial for studying the black‑hole population in the first billion years of the Universe.",
+   "source_url": "https://arxiv.org/pdf/2407.07162",
+   "title": "Exploring a primordial solution for early black holes ...",
+   "snippet": "With its unparalleled sensitivity, the James Webb Space Telescope (JWST) has been crucial in shedding light on the black hole population in the first billion years of the Universe."
+  }
+ ],
+ "draft": "What has the James Webb Space Telescope revealed about the universe? 🌌  \n\n---  \n\nJWST’s primary mirror spans 6.5 m and is built from 18 hexagonal segments[1].  \n\n---  \n\nALMA imaging showed multiple rings and gaps in the protoplanetary disk of HL Tau[3]. JWST’s NIRCam observed HL Tau with filters F187N, F200W, F405N, F410M to study those structures[4].  \n\n---  \n\nJWST has detected sources of blue ultraviolet light from an epoch when stars were not expected to exist[5].  \n\n---  \n\nBefore JWST, the highest confirmed redshift galaxy was at z = 9, corresponding to a universe age of 500–600 million years[6].  \n\n---  \n\nJWST’s unparalleled sensitivity is crucial for studying the black‑hole population in the first billion years of the Universe[7].",
+ "feedback": {
+  "unsupported_claims": [],
+  "issues": [],
+  "score": 8,
+  "pass": true
+ },
+ "revision_count": 1,
+ "writer_failed": false,
+ "final_text": "1/6 What has the James Webb Space Telescope revealed about the universe? 🌌\n\n2/6 JWST’s primary mirror spans 6.5 m and is built from 18 hexagonal segments [1].\n\n3/6 ALMA imaging showed multiple rings and gaps in the protoplanetary disk of HL Tau [2]. JWST’s NIRCam observed HL Tau with filters F187N, F200W, F405N, F410M to study those structures [3].\n\n4/6 JWST has detected sources of blue ultraviolet light from an epoch when stars were not expected to exist [4].\n\n5/6 Before JWST, the highest confirmed redshift galaxy was at z = 9, corresponding to a universe age of 500–600 million years [4].\n\n6/6 JWST’s unparalleled sensitivity is crucial for studying the black‑hole population in the first billion years of the Universe [5].",
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+   "title": "James Webb Space Telescope - Wikipedia"
+  },
+  {
+   "n": 2,
+   "url": "https://science.nrao.edu/facilities/alma/science_sustainability/hl-tau/view",
+   "title": "HL Tau — NRAO Science Site"
+  },
+  {
+   "n": 3,
+   "url": "https://arxiv.org/html/2403.00908v1",
+   "title": "JWST/NIRCam Imaging of Young Stellar Objects III: Detailed ..."
+  },
+  {
+   "n": 4,
+   "url": "https://www.scientificamerican.com/article/the-james-webb-telescope-may-have-found-primordial-black-holes/",
+   "title": "The James Webb Telescope May Have Found Primordial Black ..."
+  },
+  {
+   "n": 5,
+   "url": "https://arxiv.org/pdf/2407.07162",
+   "title": "Exploring a primordial solution for early black holes ..."
+  }
+ ],
+ "llm_calls": 6,
+ "trace": [
+  {
+   "agent": "planner",
+   "model": "groq:openai/gpt-oss-20b",
+   "calls": 1,
+   "tokens": 708,
+   "seconds": 0.86,
+   "cached": true,
+   "note": "4 sections, 5 queries"
+  },
+  {
+   "agent": "human",
+   "model": "-",
+   "calls": 0,
+   "tokens": 0,
+   "seconds": 0.0,
+   "cached": false,
+   "note": "auto-approved"
+  },
+  {
+   "agent": "researcher",
+   "model": "groq:openai/gpt-oss-120b",
+   "calls": 1,
+   "tokens": 1793,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "11 snippets from 7 pages -> 7 facts"
+  },
+  {
+   "agent": "writer",
+   "model": "groq:openai/gpt-oss-120b",
+   "calls": 1,
+   "tokens": 1081,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "draft"
+  },
+  {
+   "agent": "critic",
+   "model": "groq:qwen/qwen3.8-27b",
+   "calls": 1,
+   "tokens": 2100,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "score 5, 4 unsupported, revise"
+  },
+  {
+   "agent": "writer",
+   "model": "groq:openai/gpt-oss-120b",
+   "calls": 1,
+   "tokens": 2050,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "revision 1"
+  },
+  {
+   "agent": "critic",
+   "model": "groq:openai/gpt-oss-20b",
+   "calls": 1,
+   "tokens": 1804,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "score 8, 0 unsupported, pass"
+  },
+  {
+   "agent": "editor",
+   "model": "-",
+   "calls": 0,
+   "tokens": 0,
+   "seconds": 0.0,
+   "cached": false,
+   "note": "6 posts, 731 chars, 5 sources"
+  }
+ ]
+}

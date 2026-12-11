@@ -1,0 +1,295 @@
+{
+ "topic": "How CRISPR gene editing works",
+ "audience": "curious non-experts",
+ "format": "blog",
+ "tone": "informative",
+ "auto_approve": true,
+ "outline": {
+  "title": "How CRISPR Gene Editing Works",
+  "hook": "Ever wondered how scientists can precisely tweak DNA like a digital editor?",
+  "sections": [
+   {
+    "heading": "The CRISPR Toolkit",
+    "key_points": [
+     "CRISPR stands for Clustered Regularly Interspaced Short Palindromic Repeats, a natural bacterial defense system",
+     "The system uses a guide RNA to locate a specific DNA sequence",
+     "Cas enzymes, especially Cas9, act as molecular scissors that cut the DNA at the target site",
+     "The cut triggers the cell’s own repair mechanisms, allowing edits to be introduced"
+    ]
+   },
+   {
+    "heading": "How the Editing Process Begins",
+    "key_points": [
+     "The guide RNA is engineered to match the DNA sequence you want to change",
+     "Cas9 binds to the guide RNA and scans the genome for a matching sequence",
+     "Once found, Cas9 makes a double‑strand break in the DNA",
+     "The break is the entry point for new genetic material"
+    ]
+   },
+   {
+    "heading": "Repair Pathways and Outcomes",
+    "key_points": [
+     "Non‑homologous end joining (NHEJ) can delete or insert small DNA fragments, often used to knock out genes",
+     "Homology‑directed repair (HDR) uses a supplied DNA template to insert precise changes",
+     "Researchers can choose the pathway to achieve gene knockouts, corrections, or insertions",
+     "Efficiency varies by cell type and the design of the guide RNA"
+    ]
+   }
+  ],
+  "search_queries": [
+   "CRISPR Cas9 efficiency 2024",
+   "latest CRISPR base editor clinical trials",
+   "homology directed repair success rates",
+   "CRISPR regulatory guidelines 2025",
+   "CRISPR gene editing safety studies"
+  ]
+ },
+ "snippets": [
+  {
+   "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+   "title": "CRISPR gene editing - Wikipedia",
+   "text": "Small molecules can also be used to improve homology directed repair, often by inhibiting the non-homologous end joining pathway and/or the theta-mediated end-joining pathway. A system with the Cpf1 effector protein was created that is induced by small molecules VE-822 and AZD-7762. These systems allow conditional control of CRISPR activity for improved precision, efficiency, and spatiotemporal control.",
+   "id": 1
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+   "title": "CRISPR gene editing - Wikipedia",
+   "text": "With the fusion of another enzyme, the base editing CRISPR-Cas9 system can also edit C to G and its reverse. == CRISPR screening == The clustered regularly interspaced short palindromic repeats (CRISPR)/Cas9 system is a gene-editing technology that can induce double-strand breaks (DSBs) anywhere guide ribonucleic acids (gRNA) can bind with the protospacer adjacent motif (PAM) sequence.",
+   "id": 2
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38440123/",
+   "title": "Factors affecting the cleavage efficiency of the CRISPR-Cas9 ...",
+   "text": "Mar 3, 2024 · Herein, we explore several factors affecting the cleavage efficiency of the CRISPR-Cas9 system. These factors include the GC content of the protospacer-adjacent motif (PAM) proximal and distal regions, single-guide RNA (sgRNA) properties, and chromatin state.",
+   "id": 3
+  },
+  {
+   "url": "https://www.tandfonline.com/doi/full/10.1080/19768354.2024.2322054",
+   "title": "Factors affecting the cleavage efficiency of the CRISPR-Cas9 ...",
+   "text": "Mar 3, 2024 · High cleavage efficiency of the CRISPR-Cas9 system is thus imperative for effective gene editing. Herein, we explore several factors affecting the cleavage efficiency of the CRISPR-Cas9 system.",
+   "id": 4
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S2405844024146191",
+   "title": "Strategies for improving the genome-editing efficiency of ...",
+   "text": "Oct 15, 2024 · This review introduces the characteristics of popular CRISPR/Cas systems and optimization methods aimed at improving the editing efficiency of class 2 CRISPR/Cas systems, providing a reference for the development of superior gene editing systems.",
+   "id": 5
+  },
+  {
+   "url": "https://clinicalmetric.com/insights/crispr-gene-editing-clinical-trials-2026",
+   "title": "CRISPR Clinical Trials 2026: From Casgevy to Base Editing and ...",
+   "text": "In December 2023, Casgevy (exagamglogene autotemcel, exa-cel) became the first CRISPR-based therapy approved by any regulatory authority — licensed simultaneously by the FDA and MHRA for sickle cell disease and transfusion-dependent beta-thalassemia.",
+   "id": 6
+  },
+  {
+   "url": "https://crisprmedicinenews.com/clinical-trials/",
+   "title": "Overview CRISPR Clinical Trials 2026 - Learn | Innovate | Access",
+   "text": "**Go to the new CMN Global Clinical Trials Database 2.0** The Evolving Landscape of Gene-Editing Clinical Trials In 2023, therapeutic gene editing moved from promise to reality with the first approved CRISPR-based therapy, CASGEVY, which has since received regulatory clearance in multiple regions for the treatment of sickle cell disease and beta thalassemia.",
+   "id": 7
+  },
+  {
+   "url": "https://crisprmedicinenews.com/clinical-trials/",
+   "title": "Overview CRISPR Clinical Trials 2026 - Learn | Innovate | Access",
+   "text": "As of February 2025, CRISPR Medicine News monitors approximately 250 clinical trials involving gene-editing therapeutic candidates, with more than 150 trials currently active.",
+   "id": 8
+  },
+  {
+   "url": "https://www.fbae.org/blog/crispr-clinical-trials-2026/",
+   "title": "CRISPR Clinical Trials 2026: Latest Approved Gene Editing ...",
+   "text": "Table of Contents What CRISPR Clinical Trials Mean in Practice CRISPR is a gene-editing system that can cut DNA at a chosen location. In medicine, this is used to switch off, repair, or change specific genetic instructions linked to disease. In current clinical development, CRISPR trials are mostly focused on severe inherited disorders or hard-to-treat conditions where existing treatment options are limited.",
+   "id": 9
+  },
+  {
+   "url": "https://www.fbae.org/blog/crispr-clinical-trials-2026/",
+   "title": "CRISPR Clinical Trials 2026: Latest Approved Gene Editing ...",
+   "text": "That means CRISPR’s clinical role in oncology is developing, but it has not yet reached the same regulatory stage as sickle cell disease. The main value of these cancer trials is that they test whether gene editing can improve cell therapy design, such as removing inhibitory pathways or improving tumor recognition.",
+   "id": 10
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Homology_directed_repair",
+   "title": "Homology directed repair - Wikipedia",
+   "text": "Other mechanisms such as NER (Nucleotide Excision Repair), BER (Base Excision Repair) and MMR recognise lesions and replace them via single strand perturbation. Mitosis [edit] In the budding yeast Saccharomyces cerevisiae homology directed repair is primarily a response to spontaneous or induced damage that occurs during vegetative growth.[4] (Also reviewed in Bernstein and Bernstein, pp 220–221[5]).",
+   "id": 11
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Homology_directed_repair",
+   "title": "Homology directed repair - Wikipedia",
+   "text": "Homology directed repair Homology-directed repair (HDR) is a mechanism in cells to repair double-strand DNA lesions.[1] The most common form of HDR is homologous recombination. The HDR mechanism can only be used by the cell when there is a homologous piece of DNA present in the nucleus, mostly in G2 and S phase of the cell cycle.",
+   "id": 12
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7347009/",
+   "title": "Rates of homology directed repair of CRISPR-Cas9 induced ...",
+   "text": "Graphical abstract Keywords: Human, Naïve, Ground state, Pluripotent, Stem cell, Pluripotency, Gene editing efficiency, Homologous recombination, Homology directed repair, Non-homologous end joining, HDR, HR, NHEJ Highlights - • Kinetics of Cas9-induced double strand break repair in conventional hPSC.",
+   "id": 13
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7347009/",
+   "title": "Rates of homology directed repair of CRISPR-Cas9 induced ...",
+   "text": "- • Homology directed repair to resolve Cas9-induced double strand breaks is 40% lower in naïve hPSC compared to conventional hPSC. - • Naïve hPSC (4iLA) have a higher number of cells in G1 phase of the cell cycle. Abstract Gene editing in human pluripotent stem cells (hPSC) is a powerful tool for understanding biology, for drug discovery and gene therapy.",
+   "id": 14
+  },
+  {
+   "url": "https://www.nature.com/articles/s41586-026-11360-3",
+   "title": "Enabling CRISPR-mediated homology-directed repair in somatic ...",
+   "text": "Abstract Homology-directed repair (HDR) in terminally differentiated somatic cells remains highly inefficient. This limitation represents a persistent barrier to precise genome engineering for the treatment of genetic diseases1,2,3. Here we present an HDR booster that comprises a transiently expressed dual-component system that recruits the resection-promoting CtIP protein4 to CRISPR cut sites.",
+   "id": 15
+  },
+  {
+   "url": "https://www.nature.com/articles/s41586-026-11360-3",
+   "title": "Enabling CRISPR-mediated homology-directed repair in somatic ...",
+   "text": "However, despite advances in CRISPR–Cas9 for disease modelling11,12,13 and gene therapy14, HDR-based genome editing is limited by its restriction to the S and G2 phases of the cell cycle and its inactivity in primary and postmitotic cells2,3.",
+   "id": 16
+  }
+ ],
+ "facts": [
+  {
+   "id": 1,
+   "fact": "The CRISPR/Cas9 system is a gene‑editing technology that can induce double‑strand breaks (DSBs) anywhere guide RNAs can bind with the protospacer adjacent motif (PAM) sequence.",
+   "source_url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+   "title": "CRISPR gene editing - Wikipedia",
+   "snippet": "With the fusion of another enzyme, the base editing CRISPR-Cas9 system can also edit C to G and its reverse. == CRISPR screening == The clustered regularly interspaced short palindromic repeats (CRISPR)/Cas9 system is a gene-editing technology that can induce double-strand breaks (DSBs) anywhere guide ribonucleic acids (gRNA) can bind with the protospacer adjacent motif (PAM) sequence."
+  },
+  {
+   "id": 2,
+   "fact": "Factors that affect CRISPR‑Cas9 cleavage efficiency include the GC content of the protospacer‑adjacent motif (PAM) proximal and distal regions, single‑guide RNA (sgRNA) properties, and chromatin state.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/38440123/",
+   "title": "Factors affecting the cleavage efficiency of the CRISPR-Cas9 ...",
+   "snippet": "Mar 3, 2024 · Herein, we explore several factors affecting the cleavage efficiency of the CRISPR-Cas9 system. These factors include the GC content of the protospacer-adjacent motif (PAM) proximal and distal regions, single-guide RNA (sgRNA) properties, and chromatin state."
+  },
+  {
+   "id": 3,
+   "fact": "Homology‑directed repair (HDR) is a cellular mechanism that repairs double‑strand DNA lesions, often using homologous recombination.",
+   "source_url": "https://en.wikipedia.org/wiki/Homology_directed_repair",
+   "title": "Homology directed repair - Wikipedia",
+   "snippet": "Other mechanisms such as NER (Nucleotide Excision Repair), BER (Base Excision Repair) and MMR recognise lesions and replace them via single strand perturbation. Mitosis [edit] In the budding yeast Saccharomyces cerevisiae homology directed repair is primarily a response to spontaneous or induced damage that occurs during vegetative growth.[4] (Also reviewed in Bernstein and Bernstein, pp 220–221[5])."
+  },
+  {
+   "id": 4,
+   "fact": "HDR can only be used by the cell when a homologous piece of DNA is present in the nucleus, typically during the G2 and S phases of the cell cycle.",
+   "source_url": "https://en.wikipedia.org/wiki/Homology_directed_repair",
+   "title": "Homology directed repair - Wikipedia",
+   "snippet": "Homology directed repair Homology-directed repair (HDR) is a mechanism in cells to repair double-strand DNA lesions.[1] The most common form of HDR is homologous recombination. The HDR mechanism can only be used by the cell when there is a homologous piece of DNA present in the nucleus, mostly in G2 and S phase of the cell cycle."
+  },
+  {
+   "id": 5,
+   "fact": "In December 2023, Casgevy (exagamglogene autotemcel, exa‑cel) became the first CRISPR‑based therapy approved by a regulatory authority (FDA and MHRA) for sickle cell disease and transfusion‑dependent beta‑thalassemia.",
+   "source_url": "https://clinicalmetric.com/insights/crispr-gene-editing-clinical-trials-2026",
+   "title": "CRISPR Clinical Trials 2026: From Casgevy to Base Editing and ...",
+   "snippet": "In December 2023, Casgevy (exagamglogene autotemcel, exa-cel) became the first CRISPR-based therapy approved by any regulatory authority — licensed simultaneously by the FDA and MHRA for sickle cell disease and transfusion-dependent beta-thalassemia."
+  },
+  {
+   "id": 6,
+   "fact": "Homology‑directed repair of Cas9‑induced double‑strand breaks is about 40 % lower in naïve human pluripotent stem cells compared with conventional human pluripotent stem cells.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7347009/",
+   "title": "Rates of homology directed repair of CRISPR-Cas9 induced ...",
+   "snippet": "Graphical abstract Keywords: Human, Naïve, Ground state, Pluripotent, Stem cell, Pluripotency, Gene editing efficiency, Homologous recombination, Homology directed repair, Non-homologous end joining, HDR, HR, NHEJ Highlights - • Kinetics of Cas9-induced double strand break repair in conventional hPSC."
+  },
+  {
+   "id": 7,
+   "fact": "An HDR‑boosting system that transiently expresses a dual‑component construct recruiting CtIP to CRISPR cut sites can improve homology‑directed repair in terminally differentiated somatic cells.",
+   "source_url": "https://www.nature.com/articles/s41586-026-11360-3",
+   "title": "Enabling CRISPR-mediated homology-directed repair in somatic ...",
+   "snippet": "Abstract Homology-directed repair (HDR) in terminally differentiated somatic cells remains highly inefficient. This limitation represents a persistent barrier to precise genome engineering for the treatment of genetic diseases1,2,3. Here we present an HDR booster that comprises a transiently expressed dual-component system that recruits the resection-promoting CtIP protein4 to CRISPR cut sites."
+  }
+ ],
+ "draft": "# How CRISPR Gene Editing Works  \n\nEver wondered how scientists can precisely tweak DNA like a digital editor? In the past decade, a bacterial immune system called CRISPR has been repurposed into a powerful toolkit that lets researchers cut and rewrite genetic code. This post breaks down the core components of the CRISPR system, walks through the step‑by‑step editing process, and explains the cellular repair pathways that determine the final outcome.\n\n## The CRISPR Toolkit  \n\nCRISPR stands for **Clustered Regularly Interspaced Short Palindromic Repeats**, a natural defense mechanism bacteria use to remember and destroy invading viruses. The key players in the engineered version are a short **guide RNA** and a protein called **Cas9**. The guide RNA is designed to match a specific DNA sequence in the target genome, while Cas9 acts as molecular scissors that cut the DNA at that exact spot. The cut can occur anywhere the guide RNA can bind, provided the adjacent DNA contains a short “protospacer adjacent motif” (PAM) sequence [1].  \n\nThe efficiency of this cleavage is not uniform; it is influenced by several factors, including the GC content near the PAM, the properties of the single‑guide RNA, and the chromatin environment surrounding the target site [2]. Understanding these variables helps scientists design more reliable experiments.\n\n## How the Editing Process Begins  \n\nTo start an edit, researchers first **engineer a guide RNA** that is complementary to the DNA region they wish to modify. This synthetic guide is then combined with the Cas9 protein, forming a ribonucleoprotein complex that patrols the genome. As it scans, Cas9 checks each potential site for a matching sequence and the required PAM. When a perfect match is found, Cas9 makes a **double‑strand break (DSB)** in the DNA [1].  \n\nThat break is the entry point for any new genetic material. By supplying a DNA template that carries the desired change, scientists can coax the cell to incorporate the new sequence during the repair process. The presence of the template is essential for precise editing, as the cell’s own repair machinery can otherwise re‑join the ends in a more error‑prone fashion.\n\n## Repair Pathways and Outcomes  \n\nOnce a DSB is introduced, the cell activates its innate repair mechanisms. Two major pathways compete for the broken ends:\n\n1. **Non‑homologous end joining (NHEJ)** – a quick, template‑independent process that simply glues the DNA ends together. NHEJ often introduces small insertions or deletions, which can disrupt a gene’s function and are commonly used to create knock‑out models.  \n\n2. **Homology‑directed repair (HDR)** – a more accurate, template‑dependent pathway that uses a homologous DNA piece to restore the break [3]. HDR is only active when a matching DNA template is present in the nucleus, typically during the S and G2 phases of the cell cycle [4].  \n\nBecause HDR relies on a supplied template, it enables precise insertions, point mutations, or gene corrections. However, its efficiency can vary. In naïve human pluripotent stem cells, HDR of Cas9‑induced DSBs is about 40 % lower than in conventional human pluripotent stem cells [6]. Researchers have developed strategies to boost HDR, such as transiently expressing a dual‑component construct that recruits the DNA‑repair factor CtIP to CRISPR cut sites, which improves HDR in terminally differentiated somatic cells [7].\n\nBy choosing the appropriate repair pathway—either allowing NHEJ to knock out a gene or providing a template to harness HDR—scientists can achieve a wide range of genetic modifications, from simple disruptions to precise corrections.\n\n## From Bench to Bedside  \n\nThe practical impact of CRISPR is already evident in the clinic. In December 2023, the therapy **Casgevy** (exagamglogene autotemcel, exa‑cel) received regulatory approval from both the FDA and MHRA, marking the first CRISPR‑based treatment authorized for sickle cell disease and transfusion‑dependent beta‑thalassemia [5]. This milestone demonstrates how the basic principles outlined above—targeted DNA cutting, guided by RNA, and repaired by the cell’s own machinery—can be translated into life‑changing medicines.\n\n## Conclusion  \n\nCRISPR gene editing works by pairing a customizable guide RNA with the Cas9 nuclease to create a targeted double‑strand break, then letting the cell’s repair systems finish the job. The choice between error‑prone NHEJ and precise HDR determines whether a gene is knocked out or precisely edited. While factors like guide RNA design and chromatin state affect cleavage efficiency, ongoing innovations continue to improve HDR rates and expand therapeutic possibilities. As the technology matures, we can expect even more sophisticated applications that bring the promise of genomic medicine closer to reality.",
+ "feedback": {
+  "unsupported_claims": [],
+  "issues": [],
+  "score": 9,
+  "pass": true
+ },
+ "revision_count": 0,
+ "writer_failed": false,
+ "final_text": "# How CRISPR Gene Editing Works  \n\nEver wondered how scientists can precisely tweak DNA like a digital editor? In the past decade, a bacterial immune system called CRISPR has been repurposed into a powerful toolkit that lets researchers cut and rewrite genetic code. This post breaks down the core components of the CRISPR system, walks through the step‑by‑step editing process, and explains the cellular repair pathways that determine the final outcome.\n\n## The CRISPR Toolkit  \n\nCRISPR stands for **Clustered Regularly Interspaced Short Palindromic Repeats**, a natural defense mechanism bacteria use to remember and destroy invading viruses. The key players in the engineered version are a short **guide RNA** and a protein called **Cas9**. The guide RNA is designed to match a specific DNA sequence in the target genome, while Cas9 acts as molecular scissors that cut the DNA at that exact spot. The cut can occur anywhere the guide RNA can bind, provided the adjacent DNA contains a short “protospacer adjacent motif” (PAM) sequence [1].  \n\nThe efficiency of this cleavage is not uniform; it is influenced by several factors, including the GC content near the PAM, the properties of the single‑guide RNA, and the chromatin environment surrounding the target site [2]. Understanding these variables helps scientists design more reliable experiments.\n\n## How the Editing Process Begins  \n\nTo start an edit, researchers first **engineer a guide RNA** that is complementary to the DNA region they wish to modify. This synthetic guide is then combined with the Cas9 protein, forming a ribonucleoprotein complex that patrols the genome. As it scans, Cas9 checks each potential site for a matching sequence and the required PAM. When a perfect match is found, Cas9 makes a **double‑strand break (DSB)** in the DNA [1].  \n\nThat break is the entry point for any new genetic material. By supplying a DNA template that carries the desired change, scientists can coax the cell to incorporate the new sequence during the repair process. The presence of the template is essential for precise editing, as the cell’s own repair machinery can otherwise re‑join the ends in a more error‑prone fashion.\n\n## Repair Pathways and Outcomes  \n\nOnce a DSB is introduced, the cell activates its innate repair mechanisms. Two major pathways compete for the broken ends:\n\n1. **Non‑homologous end joining (NHEJ)** – a quick, template‑independent process that simply glues the DNA ends together. NHEJ often introduces small insertions or deletions, which can disrupt a gene’s function and are commonly used to create knock‑out models.  \n\n2. **Homology‑directed repair (HDR)** – a more accurate, template‑dependent pathway that uses a homologous DNA piece to restore the break [3]. HDR is only active when a matching DNA template is present in the nucleus, typically during the S and G2 phases of the cell cycle [3].  \n\nBecause HDR relies on a supplied template, it enables precise insertions, point mutations, or gene corrections. However, its efficiency can vary. In naïve human pluripotent stem cells, HDR of Cas9‑induced DSBs is about 40 % lower than in conventional human pluripotent stem cells [4]. Researchers have developed strategies to boost HDR, such as transiently expressing a dual‑component construct that recruits the DNA‑repair factor CtIP to CRISPR cut sites, which improves HDR in terminally differentiated somatic cells [5].\n\nBy choosing the appropriate repair pathway—either allowing NHEJ to knock out a gene or providing a template to harness HDR—scientists can achieve a wide range of genetic modifications, from simple disruptions to precise corrections.\n\n## From Bench to Bedside  \n\nThe practical impact of CRISPR is already evident in the clinic. In December 2023, the therapy **Casgevy** (exagamglogene autotemcel, exa‑cel) received regulatory approval from both the FDA and MHRA, marking the first CRISPR‑based treatment authorized for sickle cell disease and transfusion‑dependent beta‑thalassemia [6]. This milestone demonstrates how the basic principles outlined above—targeted DNA cutting, guided by RNA, and repaired by the cell’s own machinery—can be translated into life‑changing medicines.\n\n## Conclusion  \n\nCRISPR gene editing works by pairing a customizable guide RNA with the Cas9 nuclease to create a targeted double‑strand break, then letting the cell’s repair systems finish the job. The choice between error‑prone NHEJ and precise HDR determines whether a gene is knocked out or precisely edited. While factors like guide RNA design and chromatin state affect cleavage efficiency, ongoing innovations continue to improve HDR rates and expand therapeutic possibilities. As the technology matures, we can expect even more sophisticated applications that bring the promise of genomic medicine closer to reality.",
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+   "title": "CRISPR gene editing - Wikipedia"
+  },
+  {
+   "n": 2,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38440123/",
+   "title": "Factors affecting the cleavage efficiency of the CRISPR-Cas9 ..."
+  },
+  {
+   "n": 3,
+   "url": "https://en.wikipedia.org/wiki/Homology_directed_repair",
+   "title": "Homology directed repair - Wikipedia"
+  },
+  {
+   "n": 4,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7347009/",
+   "title": "Rates of homology directed repair of CRISPR-Cas9 induced ..."
+  },
+  {
+   "n": 5,
+   "url": "https://www.nature.com/articles/s41586-026-11360-3",
+   "title": "Enabling CRISPR-mediated homology-directed repair in somatic ..."
+  },
+  {
+   "n": 6,
+   "url": "https://clinicalmetric.com/insights/crispr-gene-editing-clinical-trials-2026",
+   "title": "CRISPR Clinical Trials 2026: From Casgevy to Base Editing and ..."
+  }
+ ],
+ "llm_calls": 5,
+ "trace": [
+  {
+   "agent": "planner",
+   "model": "groq:openai/gpt-oss-20b",
+   "calls": 2,
+   "tokens": 1973,
+   "seconds": 0.92,
+   "cached": true,
+   "note": "3 sections, 5 queries"
+  },
+  {
+   "agent": "human",
+   "model": "-",
+   "calls": 0,
+   "tokens": 0,
+   "seconds": 0.0,
+   "cached": false,
+   "note": "auto-approved"
+  },
+  {
+   "agent": "researcher",
+   "model": "groq:openai/gpt-oss-120b",
+   "calls": 1,
+   "tokens": 2330,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "16 snippets from 10 pages -> 7 facts"
+  },
+  {
+   "agent": "writer",
+   "model": "groq:openai/gpt-oss-120b",
+   "calls": 1,
+   "tokens": 1923,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "draft"
+  },
+  {
+   "agent": "critic",
+   "model": "groq:openai/gpt-oss-120b",
+   "calls": 1,
+   "tokens": 2953,
+   "seconds": 15.64,
+   "cached": false,
+   "note": "score 9, 0 unsupported, pass"
+  },
+  {
+   "agent": "editor",
+   "model": "-",
+   "calls": 0,
+   "tokens": 0,
+   "seconds": 0.0,
+   "cached": false,
+   "note": "4824 chars, 6 sources"
+  }
+ ]
+}

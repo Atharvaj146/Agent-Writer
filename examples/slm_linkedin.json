@@ -1,0 +1,280 @@
+{
+ "topic": "why small language models are gaining ground in enterprises",
+ "audience": "CTOs and engineering leaders",
+ "format": "linkedin",
+ "tone": "informative",
+ "auto_approve": true,
+ "outline": {
+  "title": "Why Small Language Models Are Gaining Ground in Enterprises",
+  "hook": "What if the next breakthrough in AI doesn’t come from bigger models, but from smarter, leaner ones?",
+  "sections": [
+   {
+    "heading": "Customization and Control",
+    "key_points": [
+     "Enterprise teams can fine‑tune small models on proprietary data without large data pipelines",
+     "On‑prem deployment eliminates data residency concerns and enhances security",
+     "Modular architecture allows incremental updates without retraining from scratch"
+    ]
+   },
+   {
+    "heading": "Rapid Deployment and Experimentation",
+    "key_points": [
+     "Smaller models fit into CI/CD pipelines, accelerating release cycles",
+     "They support A/B testing at scale, providing actionable insights faster",
+     "Reduced training time lowers the barrier for experimentation across product teams"
+    ]
+   }
+  ],
+  "search_queries": [
+   "enterprise adoption of small language models 2024 cost savings",
+   "quantization techniques for LLMs performance impact",
+   "case studies of on‑prem small LLM deployment",
+   "speed benchmarks of 1B vs 10B language models",
+   "security compliance of small language models in regulated industries"
+  ]
+ },
+ "snippets": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Large_language_model",
+   "title": "Large language model - Wikipedia",
+   "text": "== See also == AI anthropomorphism – Attribution of human traits to AI AI slop – Low-quality AI-generated digital content Comparison of generative AI models Foundation model – Artificial intelligence model paradigm Generative artificial intelligence – AI that generates contentPages displaying short descriptions of redirect targets List of artificial intelligence algorithms List of large language models List of chatbots Language model benchmark – Standardized AI performance test Open weights – Public availability of AI parameters Reinforcement learning – Field of machine learning Small language model – Type of artificial intelligence model llama.cpp – Open-source software library for LLM inference vLLM – Algorithm for modelling sequential dataPages displaying short descriptions of redirect targets == References == == Further reading == Jurafsky, Dan, Martin, James.",
+   "id": 1
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Large_language_model",
+   "title": "Large language model - Wikipedia",
+   "text": "The release of ChatGPT led to an uptick in LLM usage across several research subfields of computer science, including robotics, software engineering, and societal impact work. In 2024, OpenAI released the reasoning model OpenAI o1, which generates long chains of thought before returning a final answer. Many LLMs with parameter counts comparable to those of OpenAI's GPT series have been developed.",
+   "id": 2
+  },
+  {
+   "url": "https://www.zenml.io/blog/llmops-in-production-457-case-studies-of-what-actually-works",
+   "title": "LLMOps in Production: 457 Case Studies of What Actually Works",
+   "text": "- Credal - This case study analyzes the journey of enterprises adopting LLMs, detailing a four-stage progression from basic experimentation to core operations integration, emphasizing the importance of a multi-LLM approach, robust security, and advanced RAG for enterprise search. It also highlights the need for careful build vs.",
+   "id": 3
+  },
+  {
+   "url": "https://www.zenml.io/blog/llmops-in-production-457-case-studies-of-what-actually-works",
+   "title": "LLMOps in Production: 457 Case Studies of What Actually Works",
+   "text": "Throughout 2024, we collated a huge database of real-world LLMOps and GenAI case studies, examining how companies actually implement and deploy large language models in production. Starting with around 300 entries and growing to 457 case studies by January 2025, this collection represents over 600,000 words of technical implementation details, architectural decisions, and practical problem-solving approaches.",
+   "id": 4
+  },
+  {
+   "url": "https://llmconfigurator.com/en/enterprise/on-premise-llm-deployment",
+   "title": "On-Premise LLM Deployment Guide — Production Architecture (2026)",
+   "text": "Two pages, tested once by someone who didn't write it. This is the difference between a deployment and a science project. Frequently asked questions Should a business use Ollama or vLLM for on-premise LLM serving? Ollama for single-workstation deployments serving up to roughly ten light users â near-zero operations, GGUF quantization, one binary.",
+   "id": 5
+  },
+  {
+   "url": "https://llmconfigurator.com/en/enterprise/on-premise-llm-deployment",
+   "title": "On-Premise LLM Deployment Guide — Production Architecture (2026)",
+   "text": "Jakub Rusinowski, the founder of LLM Configurator, runs corporate workshops and lectures on deploying local LLMs â hardware sizing, model selection, compliance-friendly architectures, and hands-on setup for your team. Direct, vendor-neutral, practitioner-level.",
+   "id": 6
+  },
+  {
+   "url": "https://diatoz.com/case-studies/on-prem-llm-deployment",
+   "title": "On-Premise Deployment of Open-Source LLM | DIATOZ",
+   "text": "The platform therefore had to run inside the client's environment, support enterprise authentication, isolate sensitive workloads, and remain maintainable as open-source models and GPU requirements evolved. DIATOZ designed a private LLM platform around open-source models hosted on dedicated on-premise GPU infrastructure.",
+   "id": 7
+  },
+  {
+   "url": "https://diatoz.com/case-studies/on-prem-llm-deployment",
+   "title": "On-Premise Deployment of Open-Source LLM | DIATOZ",
+   "text": "The resulting platform gives internal teams a reusable AI foundation while keeping prompts, enterprise data, and generated responses within the client's security boundary. DIATOZ combined AI platform engineering, GPU deployment, application security, and model operations to turn an open-source model into a governed enterprise service rather than an isolated proof of concept.",
+   "id": 8
+  },
+  {
+   "url": "https://benchlm.ai/best/small-language-models",
+   "title": "Best Small Language Models: Benchmarks Under 100B",
+   "text": "Use the size, weight-access, and license filters to narrow your candidates; these scores measure published capability, not performance on your local machine. Choose a small language model by total parameter count first, then compare the evidence for the task you need. This index covers source-checked models below 100B total parameters, with weight access and license terms listed separately.",
+   "id": 9
+  },
+  {
+   "url": "https://benchlm.ai/best/small-language-models",
+   "title": "Best Small Language Models: Benchmarks Under 100B",
+   "text": "| | Larger: above 40B, below 100B | Qwen4-35B-A3B52.4 overall · 56.823B total | These are larger deployments; inclusion does not establish laptop fit. | A size limit gives you a shortlist Small language model, or SLM, has no single parameter cutoff. We use three bands here: tiny below 10B, small from 10B through 40B, and larger models above 40B but below 100B.",
+   "id": 10
+  },
+  {
+   "url": "https://benchlm.ai/",
+   "title": "LLM Leaderboard & AI Model Benchmarks — Dec 2026 | BenchLM",
+   "text": "Privacy The BenchLM LLM leaderboard 2026 ranks 220+ models and tracks 1193+ large language models side by side across 863 benchmarks — from SWE-bench and LiveCodeBench for coding to GPQA Diamond and MMLU-Pro for knowledge and reasoning.",
+   "id": 11
+  },
+  {
+   "url": "https://benchlm.ai/",
+   "title": "LLM Leaderboard & AI Model Benchmarks — Dec 2026 | BenchLM",
+   "text": "Reading the table Embed the live leaderboard An LLM leaderboard is a ranked table of large language models, ordered by scores on published tests. Some rank by benchmark results, some by human votes between two answers, and some cover one task such as coding. BenchLM is the first kind: its ranking is built from published benchmark results, each labeled with who ran the test.",
+   "id": 12
+  },
+  {
+   "url": "https://www.labellerr.com/blog/best-small-language-models-under-10b-parameters/",
+   "title": "7 Best Small Language Models Under 10B Parameters in 2026",
+   "text": "7 Best Small Language Models Under 10B Parameters in 2026 Discover the 7 best open-weight AI models under 10B parameters in 2026. Compare Granite, Qwen, Gemma, DeepSeek, Phi, and Llama across benchmarks, performance, hardware requirements, and real-world use cases. Small language models have quietly become the workhorses of production AI.",
+   "id": 13
+  },
+  {
+   "url": "https://www.labellerr.com/blog/best-small-language-models-under-10b-parameters/",
+   "title": "7 Best Small Language Models Under 10B Parameters in 2026",
+   "text": "You don't always need a 200B-parameter giant to summarize a document, write code, or power an agent. The sub-10B class has closed the gap dramatically in 2026, and several models now outperform last year's 30B+ flagships on key benchmarks.",
+   "id": 14
+  }
+ ],
+ "facts": [
+  {
+   "id": 1,
+   "fact": "Ollama can be used for single‑workstation on‑premise LLM serving for up to roughly ten light users with near‑zero operations.",
+   "source_url": "https://llmconfigurator.com/en/enterprise/on-premise-llm-deployment",
+   "title": "On-Premise LLM Deployment Guide — Production Architecture (2026)",
+   "snippet": "Two pages, tested once by someone who didn't write it. This is the difference between a deployment and a science project. Frequently asked questions Should a business use Ollama or vLLM for on-premise LLM serving? Ollama for single-workstation deployments serving up to roughly ten light users â near-zero operations, GGUF quantization, one binary."
+  },
+  {
+   "id": 2,
+   "fact": "DIATOZ deployed a private LLM platform on dedicated on‑premise GPU infrastructure to keep enterprise data and prompts within the client’s environment.",
+   "source_url": "https://diatoz.com/case-studies/on-prem-llm-deployment",
+   "title": "On-Premise Deployment of Open-Source LLM | DIATOZ",
+   "snippet": "The platform therefore had to run inside the client's environment, support enterprise authentication, isolate sensitive workloads, and remain maintainable as open-source models and GPU requirements evolved. DIATOZ designed a private LLM platform around open-source models hosted on dedicated on-premise GPU infrastructure."
+  },
+  {
+   "id": 3,
+   "fact": "The on‑premise platform ensures prompts, enterprise data, and generated responses remain inside the client’s security boundary.",
+   "source_url": "https://diatoz.com/case-studies/on-prem-llm-deployment",
+   "title": "On-Premise Deployment of Open-Source LLM | DIATOZ",
+   "snippet": "The resulting platform gives internal teams a reusable AI foundation while keeping prompts, enterprise data, and generated responses within the client's security boundary. DIATOZ combined AI platform engineering, GPU deployment, application security, and model operations to turn an open-source model into a governed enterprise service rather than an isolated proof of concept."
+  },
+  {
+   "id": 4,
+   "fact": "Enterprises adopting LLMs follow a four‑stage progression that emphasizes a multi‑LLM approach, robust security, and advanced retrieval‑augmented generation.",
+   "source_url": "https://www.zenml.io/blog/llmops-in-production-457-case-studies-of-what-actually-works",
+   "title": "LLMOps in Production: 457 Case Studies of What Actually Works",
+   "snippet": "- Credal - This case study analyzes the journey of enterprises adopting LLMs, detailing a four-stage progression from basic experimentation to core operations integration, emphasizing the importance of a multi-LLM approach, robust security, and advanced RAG for enterprise search. It also highlights the need for careful build vs."
+  },
+  {
+   "id": 5,
+   "fact": "Small language models are defined as models below 100 billion parameters, with many candidates under 40 billion suitable for local deployment.",
+   "source_url": "https://benchlm.ai/best/small-language-models",
+   "title": "Best Small Language Models: Benchmarks Under 100B",
+   "snippet": "Use the size, weight-access, and license filters to narrow your candidates; these scores measure published capability, not performance on your local machine. Choose a small language model by total parameter count first, then compare the evidence for the task you need. This index covers source-checked models below 100B total parameters, with weight access and license terms listed separately."
+  },
+  {
+   "id": 6,
+   "fact": "Small language models under 10 billion parameters have become the workhorses of production AI in 2026.",
+   "source_url": "https://www.labellerr.com/blog/best-small-language-models-under-10b-parameters/",
+   "title": "7 Best Small Language Models Under 10B Parameters in 2026",
+   "snippet": "7 Best Small Language Models Under 10B Parameters in 2026 Discover the 7 best open-weight AI models under 10B parameters in 2026. Compare Granite, Qwen, Gemma, DeepSeek, Phi, and Llama across benchmarks, performance, hardware requirements, and real-world use cases. Small language models have quietly become the workhorses of production AI."
+  },
+  {
+   "id": 7,
+   "fact": "Sub‑10 billion‑parameter models now often outperform earlier 30 billion‑plus flagship models on key benchmarks.",
+   "source_url": "https://www.labellerr.com/blog/best-small-language-models-under-10b-parameters/",
+   "title": "7 Best Small Language Models Under 10B Parameters in 2026",
+   "snippet": "You don't always need a 200B-parameter giant to summarize a document, write code, or power an agent. The sub-10B class has closed the gap dramatically in 2026, and several models now outperform last year's 30B+ flagships on key benchmarks."
+  }
+ ],
+ "draft": "What if the next breakthrough in AI doesn’t come from bigger models, but from smarter, leaner ones?  \n\nEnterprises are discovering that small language models—those under 100 billion parameters, many under 40 billion—can be run locally and still deliver strong results [5].  \n\nOn‑premise deployment eliminates data residency worries: a private LLM platform on dedicated GPU hardware keeps prompts, enterprise data, and generated responses inside the client’s security boundary [2][3]. Solutions like Ollama even support single‑workstation serving for up to ten light users with near‑zero operations, making it feasible for smaller teams to experiment safely [1].  \n\nIn 2026, sub‑10 billion‑parameter models have become the workhorses of production AI, often outperforming earlier 30 billion‑plus flagships on key benchmarks [6][7].  \n\n#AI #EnterpriseTech #MLops",
+ "feedback": {
+  "unsupported_claims": [],
+  "issues": [],
+  "score": 8,
+  "pass": true
+ },
+ "revision_count": 1,
+ "writer_failed": false,
+ "final_text": "What if the next breakthrough in AI doesn’t come from bigger models, but from smarter, leaner ones?\n\nEnterprises are discovering that small language models—those under 100 billion parameters, many under 40 billion—can be run locally and still deliver strong results [1].\n\nOn‑premise deployment eliminates data residency worries: a private LLM platform on dedicated GPU hardware keeps prompts, enterprise data, and generated responses inside the client’s security boundary [2]. Solutions like Ollama even support single‑workstation serving for up to ten light users with near‑zero operations, making it feasible for smaller teams to experiment safely [3].\n\nIn 2026, sub‑10 billion‑parameter models have become the workhorses of production AI, often outperforming earlier 30 billion‑plus flagships on key benchmarks [4].\n\n#AI #EnterpriseTech #MLops",
+ "sources": [
+  {
+   "n": 1,
+   "url": "https://benchlm.ai/best/small-language-models",
+   "title": "Best Small Language Models: Benchmarks Under 100B"
+  },
+  {
+   "n": 2,
+   "url": "https://diatoz.com/case-studies/on-prem-llm-deployment",
+   "title": "On-Premise Deployment of Open-Source LLM | DIATOZ"
+  },
+  {
+   "n": 3,
+   "url": "https://llmconfigurator.com/en/enterprise/on-premise-llm-deployment",
+   "title": "On-Premise LLM Deployment Guide — Production Architecture (2026)"
+  },
+  {
+   "n": 4,
+   "url": "https://www.labellerr.com/blog/best-small-language-models-under-10b-parameters/",
+   "title": "7 Best Small Language Models Under 10B Parameters in 2026"
+  }
+ ],
+ "llm_calls": 6,
+ "trace": [
+  {
+   "agent": "planner",
+   "model": "groq:openai/gpt-oss-20b",
+   "calls": 1,
+   "tokens": 651,
+   "seconds": 0.85,
+   "cached": true,
+   "note": "2 sections, 5 queries"
+  },
+  {
+   "agent": "human",
+   "model": "-",
+   "calls": 0,
+   "tokens": 0,
+   "seconds": 0.0,
+   "cached": false,
+   "note": "auto-approved"
+  },
+  {
+   "agent": "researcher",
+   "model": "groq:openai/gpt-oss-120b",
+   "calls": 1,
+   "tokens": 1953,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "14 snippets from 7 pages -> 7 facts"
+  },
+  {
+   "agent": "writer",
+   "model": "groq:openai/gpt-oss-120b",
+   "calls": 1,
+   "tokens": 967,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "draft"
+  },
+  {
+   "agent": "critic",
+   "model": "groq:qwen/qwen3.8-27b",
+   "calls": 1,
+   "tokens": 1727,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "score 5, 3 unsupported, revise"
+  },
+  {
+   "agent": "writer",
+   "model": "groq:openai/gpt-oss-120b",
+   "calls": 1,
+   "tokens": 1521,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "revision 1"
+  },
+  {
+   "agent": "critic",
+   "model": "groq:openai/gpt-oss-20b",
+   "calls": 1,
+   "tokens": 1739,
+   "seconds": 0.0,
+   "cached": true,
+   "note": "score 8, 0 unsupported, pass"
+  },
+  {
+   "agent": "editor",
+   "model": "-",
+   "calls": 0,
+   "tokens": 0,
+   "seconds": 0.0,
+   "cached": false,
+   "note": "846 chars, 4 sources"
+  }
+ ]
+}
