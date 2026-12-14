@@ -48,6 +48,15 @@ from .prompts import FORMAT_RULES
 ROOT = Path(__file__).resolve().parent.parent
 SYSTEMS = {"A": "Single prompt", "B": "Writer + critic loop", "C": "Full pipeline"}
 EVIDENCE_CHARS = 900
+# Fixed during the evaluation: all three systems must use the same writer, so it never falls
+# back to another model (the run stops and resumes later instead); the critic never uses the
+# verifier's model (gpt-oss-20b) or the writer's.
+EVAL_CHAINS = {
+    "writer": "groq:openai/gpt-oss-120b",
+    "researcher": "groq:openai/gpt-oss-120b",
+    "critic": "groq:qwen/qwen3.8-27b,openrouter:google/gemma-4-31b-it:free,"
+              "openrouter:meta/muse-ember-1.1:free",
+}
 VERIFY_BATCH = 10
 
 
@@ -209,25 +218,36 @@ def verify_messages(items: list[dict]) -> list[dict]:
     ]
 
 
+def _ask_batch(llm: ChatLLM, batch: list, messages, schema, max_tokens: int, stats: dict):
+    """One verifier call for a batch; if the model keeps returning broken JSON, split the
+    batch in two (a different prompt, so the cached broken answer is not reused)."""
+    try:
+        v, results = chat_json(llm, "verifier", messages(batch), schema, max_tokens=max_tokens)
+    except LLMError as e:
+        stats["calls"] += e.calls
+        if "invalid JSON" not in str(e) or len(batch) == 1:
+            e.calls = stats["calls"]
+            raise
+        mid = len(batch) // 2
+        return (_ask_batch(llm, batch[:mid], messages, schema, max_tokens, stats)
+                + _ask_batch(llm, batch[mid:], messages, schema, max_tokens, stats))
+    stats["calls"] += len(results)
+    stats["models"].update(r.model for r in results)
+    return [(batch, v)]
+
+
 def verify(llm: ChatLLM, items: list[dict]) -> tuple[list[dict], int, list[str]]:
     """Attach supported/reason to each item. Returns (items, llm_calls, models)."""
-    calls, models = 0, []
+    stats = {"calls": 0, "models": set()}
     for start in range(0, len(items), VERIFY_BATCH):
-        batch = items[start: start + VERIFY_BATCH]
-        try:
-            v, results = chat_json(llm, "verifier", verify_messages(batch), Verdicts,
-                                   max_tokens=2500)
-        except LLMError as e:
-            e.calls += calls
-            raise
-        calls += len(results)
-        models += [r.model for r in results]
-        by_i = {x.i: x for x in v.verdicts}
-        for i, it in enumerate(batch, 1):
-            x = by_i.get(i)
-            it["supported"] = bool(x and x.supported)
-            it["reason"] = x.reason if x else "no verdict returned (counted as unsupported)"
-    return items, calls, sorted(set(models))
+        for batch, v in _ask_batch(llm, items[start: start + VERIFY_BATCH], verify_messages,
+                                   Verdicts, 2500, stats):
+            by_i = {x.i: x for x in v.verdicts}
+            for i, it in enumerate(batch, 1):
+                x = by_i.get(i)
+                it["supported"] = bool(x and x.supported)
+                it["reason"] = x.reason if x else "no verdict returned (counted as unsupported)"
+    return items, stats["calls"], sorted(stats["models"])
 
 
 class Specific(BaseModel):
@@ -256,19 +276,12 @@ def classify_messages(sents: list[str]) -> list[dict]:
 
 
 def classify_uncited(llm: ChatLLM, sents: list[str]) -> tuple[list[bool], int, list[str]]:
-    flags, calls, models = [], 0, []
+    stats, flags = {"calls": 0, "models": set()}, []
     for start in range(0, len(sents), CLASSIFY_BATCH):
-        batch = sents[start: start + CLASSIFY_BATCH]
-        try:
-            v, results = chat_json(llm, "verifier", classify_messages(batch), Specific,
-                                   max_tokens=1500)
-        except LLMError as e:
-            e.calls += calls
-            raise
-        calls += len(results)
-        models += [r.model for r in results]
-        flags += [i in set(v.specific) for i in range(1, len(batch) + 1)]
-    return flags, calls, sorted(set(models))
+        for batch, v in _ask_batch(llm, sents[start: start + CLASSIFY_BATCH], classify_messages,
+                                   Specific, 1500, stats):
+            flags += [i in set(v.specific) for i in range(1, len(batch) + 1)]
+    return flags, stats["calls"], sorted(stats["models"])
 
 
 # ----------------------------------------------------------------------------- judge
@@ -403,6 +416,7 @@ def finish(rec: dict) -> dict:
                           "llm_calls": out["llm_calls"], "seconds": out["seconds"],
                           "cached_calls": out["cached_calls"]}
     rec["finished_at"] = datetime.now(UTC).isoformat(timespec="seconds")
+    rec["git_commit"] = _git("rev-parse", "HEAD")  # the code this topic was finished with
     return rec
 
 
@@ -572,6 +586,8 @@ def main(argv: list[str] | None = None) -> None:
         load_dotenv(ROOT / ".env")
         # a cache per run: resuming is free, and fresh calls give honest latency
         os.environ.setdefault("AW_CACHE_DIR", str(run_dir / ".cache"))
+        for role, models in EVAL_CHAINS.items():
+            os.environ.setdefault(f"AW_{role.upper()}_MODELS", models)
         from .llm import RouterLLM
         from .research import WebSearcher
 
@@ -595,8 +611,8 @@ def main(argv: list[str] | None = None) -> None:
                     rec = generate(llm, WebSearcher, t)
                     save(partial, rec)
             except LLMError as e:
-                print(f"[stop] {t['id']}: {e}\nFree quota likely exhausted; rerun the same "
-                      "command later to resume.")
+                print(f"[stop] {t['id']}: {e}\nFree quota used up (Groq: 200K tokens/day per "
+                      "model, rolling); rerun the same command later to resume.")
                 break
             try:
                 if not rec["verified"]:

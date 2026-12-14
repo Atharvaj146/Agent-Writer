@@ -78,3 +78,22 @@ def test_evaluate_topic_end_to_end_with_fakes():
             s["A"]["cited_urls_not_found"]) == (2, 1, 1)
     assert "| C. Full pipeline |" in summary_table(s)
     assert spot_check([rec]).count("**Your verdict:**") >= 1
+
+
+def test_verifier_splits_a_batch_that_keeps_returning_broken_json():
+    from agentwriter.evaluate import verify
+
+    class Picky(FakeLLM):
+        def chat(self, role, messages, **kw):
+            n = messages[1]["content"].count("CLAIM:")  # the prompt, also in repair turns
+            self.calls.append((role, messages))
+            from agentwriter.llm import LLMResult
+            if n > 2:
+                return LLMResult("{broken", "fake", 1)
+            v = [{"i": i, "supported": True} for i in range(1, n + 1)]
+            return LLMResult(json.dumps({"verdicts": v}), "fake", 1)
+
+    items = [{"claim": f"c{i}", "evidence": {1: "e"}} for i in range(4)]
+    out, calls, _ = verify(Picky({}), items)
+    assert all(it["supported"] for it in out)
+    assert calls == 4  # 2 broken (+ repair) then 2 halves
