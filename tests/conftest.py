@@ -38,7 +38,10 @@ DRAFT = (
     "## What they are\n\n"
     "Solid-state batteries replace the liquid electrolyte with a solid one [1].\n\n"
     "## Why it matters\n\nPrototypes reach about 400 Wh/kg [2]. "
-    "Solid electrolytes do not burn, which makes them safer [3]."
+    "Solid electrolytes do not burn, which makes them safer [3].\n\n"
+    # general explanation (no citation needed) to reach the blog length target
+    + "## How they work\n\n"
+    + "A battery moves charged particles between two electrodes through an electrolyte. " * 60
 )
 
 

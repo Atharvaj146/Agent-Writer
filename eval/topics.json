@@ -1,0 +1,17 @@
+[
+  {"id": "li-ion-aging", "format": "blog", "audience": "curious non-experts", "topic": "Why lithium-ion batteries lose capacity as they age"},
+  {"id": "mrna-platform", "format": "blog", "audience": "general readers", "topic": "How mRNA vaccines work and where the technology came from"},
+  {"id": "rust-memory", "format": "blog", "audience": "software engineers", "topic": "How the Rust programming language prevents memory safety bugs"},
+  {"id": "coral-bleaching", "format": "blog", "audience": "general readers", "topic": "Why coral reefs bleach and whether they can recover"},
+  {"id": "gps-works", "format": "blog", "audience": "high school students", "topic": "How GPS works, including the role of relativity"},
+  {"id": "eu-ai-act", "format": "linkedin", "audience": "product managers", "topic": "What the EU AI Act means for teams building AI products"},
+  {"id": "passkeys", "format": "linkedin", "audience": "IT leaders", "topic": "Why companies are replacing passwords with passkeys"},
+  {"id": "open-llms", "format": "linkedin", "audience": "engineering leaders", "topic": "What the rise of open-weight language models means for companies"},
+  {"id": "carbon-pricing", "format": "linkedin", "audience": "business professionals", "topic": "How carbon pricing works and what it costs businesses"},
+  {"id": "remote-work", "format": "linkedin", "audience": "founders", "topic": "What research says about remote work and productivity"},
+  {"id": "higgs", "format": "x_thread", "audience": "science fans", "topic": "How physicists discovered the Higgs boson"},
+  {"id": "wikipedia", "format": "x_thread", "audience": "general audience", "topic": "How Wikipedia keeps its articles reliable"},
+  {"id": "microplastics", "format": "x_thread", "audience": "general readers", "topic": "What scientists know about microplastics in the human body"},
+  {"id": "voyager", "format": "x_thread", "audience": "space fans", "topic": "The story of the Voyager probes and where they are now"},
+  {"id": "sleep-memory", "format": "x_thread", "audience": "students", "topic": "How sleep helps the brain form memories"}
+]

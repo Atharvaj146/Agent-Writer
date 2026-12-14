@@ -11,3 +11,7 @@ out/
 # frontend
 web/node_modules/
 .vercel/
+
+# evaluation: per-run LLM cache and unfinished topics
+results/*/.cache/
+results/*/partial/

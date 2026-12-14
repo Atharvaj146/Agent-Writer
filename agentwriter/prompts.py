@@ -64,7 +64,7 @@ def researcher(topic: str, outline: dict, snippets: list[dict]) -> list[dict]:
         {
             "role": "user",
             "content": f"Topic: {topic}\nKey points to support: {points}\n\nSources:\n{blocks}\n\n"
-            f"Pick 6-12 useful, specific facts (numbers, dates, findings, definitions) from "
+            f"Pick 8-14 useful, specific facts (numbers, dates, findings, definitions) from "
             f"these {len(snippets)} sources that help write about the topic; most sources "
             "contain at least one. Each fact must be one short sentence fully supported by the "
             "source it cites; do not combine sources or add outside knowledge.\n"
@@ -84,11 +84,16 @@ def writer(state: dict) -> list[dict]:
     )
     grounded = bool(state.get("facts"))
     cite_rules = (
-        "Use ONLY the numbered facts below for factual claims (numbers, dates, names, findings, "
-        "technical properties). End every sentence that uses a fact with its number in square "
-        "brackets, e.g. [2] or [1][4], and say no more than that fact says. Do not add facts "
-        "from your own knowledge, even well-known ones; if a key point has no supporting fact, "
-        "keep it general (no specifics) or drop it. Opinions and transitions need no citation."
+        "Two kinds of sentences are allowed:\n"
+        "1. Specific claims - numbers, statistics, dates, named people, organisations, studies "
+        "or products, research findings, events. These must come ONLY from the numbered facts "
+        "below: end the sentence with the fact's number in square brackets, e.g. [2] or "
+        "[1][4], and say no more than that fact says. Use as many of the facts as fit.\n"
+        "2. General explanation - textbook-level background on how or why something works, "
+        "definitions, context, opinions, advice and transitions, with no specific numbers, "
+        "dates or names. These need no citation; use them to explain each key point properly.\n"
+        "Never add a specific detail from your own knowledge. Meet the length target in full: "
+        "a short piece is a failure, so explain the key points in depth."
         if grounded
         else "No verified facts are available. Keep every claim general: no specific numbers, "
         "dates, names, studies or citations."
@@ -110,8 +115,11 @@ def writer(state: dict) -> list[dict]:
         issues = "\n".join(f"- {c}" for c in fb.get("issues") or []) or "- none"
         msg += (
             f"\nRevise the previous draft below with minimal edits. Keep every sentence that was "
-            f"not flagged. For each unsupported claim: delete it, or rewrite it so it says only "
-            f"what one of the facts says and cite that fact. Do not introduce any new claims.\n"
+            f"not flagged. For each unsupported claim, in this order of preference: cite a fact "
+            f"that supports it (changing the wording to match the fact), or rewrite it as a "
+            f"general explanation without the unsupported specific detail; delete it only if "
+            f"neither works. Do not introduce new specific claims, and keep the full length "
+            f"target: if the draft is short, expand the general explanation.\n"
             f"Unsupported claims:\n{claims}\nOther issues:\n{issues}\n"
             f"\nPrevious draft:\n<<<\n{state['draft']}\n>>>\n"
         )
@@ -134,8 +142,11 @@ def critic(state: dict, auto_issues: list[str]) -> list[dict]:
         "states the same thing; paraphrase, hedging ('can', 'aims to') and harmless framing are "
         "fine. It is UNSUPPORTED only if it adds a specific detail (number, date, name, "
         "technical property, causal claim) that the cited evidence does not state.\n"
-        "- A sentence without citations is UNSUPPORTED if it states a specific fact, number, "
-        "date or technical claim. Opinions, questions, transitions and advice are fine.\n"
+        "- A sentence without citations is UNSUPPORTED only if it states a specific detail a "
+        "reader would want a source for: a number, statistic, date, named person, organisation, "
+        "study or product, a research finding, or a disputed claim. General textbook-level "
+        "explanation of how or why something works, definitions, background, opinions, "
+        "questions, transitions and advice are fine without citations - do not list them.\n"
         "Put ONLY unsupported sentences in unsupported_claims, quoting the sentence exactly, "
         "followed by ' -- ' and a short reason. Never list supported sentences."
         if facts

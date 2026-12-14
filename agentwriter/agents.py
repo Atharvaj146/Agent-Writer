@@ -10,7 +10,7 @@ from . import editor as ed
 from . import prompts
 from .config import CALL_BUDGET, LINKEDIN_MAX, MAX_REVISIONS, PASS_SCORE
 from .llm import ChatLLM, LLMError, LLMResult, chat_json
-from .metrics import auto_issues
+from .metrics import CITE, auto_issues, looks_factual
 from .research import Searcher
 from .state import FactPicks, Feedback, Outline, WriterState
 
@@ -25,6 +25,12 @@ def _trace(agent: str, results: list[LLMResult], t0: float, note: str = "") -> d
         "cached": bool(results) and all(r.cached for r in results),
         "note": note,
     }
+
+
+def _specific(claim: str) -> bool:
+    """A flagged sentence counts if it is cited or names a specific (number, name)."""
+    sentence = claim.split(" -- ")[0]
+    return bool(CITE.search(sentence)) or looks_factual(sentence)
 
 
 class Agents:
@@ -112,7 +118,7 @@ class Agents:
     def critic(self, s: WriterState) -> dict:
         t0 = time.perf_counter()
         facts = s.get("facts") or []
-        auto = auto_issues(s["draft"], len(facts)) if facts else []
+        auto = auto_issues(s["draft"], len(facts), s["format"]) if facts else []
         try:
             fb, res = chat_json(self.llm, "critic", prompts.critic(s, auto), Feedback,
                                 max_tokens=1200, temperature=0)
@@ -124,13 +130,19 @@ class Agents:
             return {"feedback": feedback, "llm_calls": e.calls,
                     "trace": [_trace("critic", [], t0, f"unavailable: {str(e)[:80]}")]}
         issues = list(dict.fromkeys(auto + fb.issues))
-        fb.unsupported_claims = list(dict.fromkeys(fb.unsupported_claims))
+        flagged = list(dict.fromkeys(fb.unsupported_claims))
+        if facts:  # uncited general explanation is allowed: only specifics need a source
+            fb.unsupported_claims = [c for c in flagged if _specific(c)]
+        else:
+            fb.unsupported_claims = flagged
+        ignored = len(flagged) - len(fb.unsupported_claims)
         # The gate is ours, not the model's: no unsupported claims and a good enough score.
         passed = not fb.unsupported_claims and fb.score >= PASS_SCORE and not auto
         feedback = {"unsupported_claims": fb.unsupported_claims, "issues": issues,
                     "score": fb.score, "pass": passed}
         note = (f"score {fb.score}, {len(fb.unsupported_claims)} unsupported, "
-                f"{'pass' if passed else 'revise'}")
+                f"{'pass' if passed else 'revise'}"
+                + (f" ({ignored} general sentence(s) not counted)" if ignored else ""))
         return {"feedback": feedback, "llm_calls": len(res),
                 "trace": [_trace("critic", res, t0, note)]}
 

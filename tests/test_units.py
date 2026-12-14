@@ -235,3 +235,11 @@ def test_model_names_are_not_numbers():
     assert auto_issues("Cas9 cuts DNA at the target site in the cell.", 3) == []
     assert citation_coverage("Researchers use the Cas9 enzyme as a molecular tool."
                              )["factual_sentences"] == 1  # proper noun, not the digit
+
+
+def test_auto_issues_flags_short_blog_and_thread():
+    long_blog = "# T\n\n" + "Batteries slowly lose capacity as they age in use. " * 70
+    assert auto_issues(long_blog, 3, "blog") == []
+    assert "Too short" in auto_issues("# T\n\nBatteries age over time in use.", 3, "blog")[0]
+    assert "3 posts" in auto_issues("one post\n---\ntwo\n---\nthree", 3, "x_thread")[0]
+    assert auto_issues("Short LinkedIn post about batteries.", 3, "linkedin") == []

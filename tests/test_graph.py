@@ -53,7 +53,8 @@ def test_revision_loop_is_capped():
 
 
 def test_critic_model_pass_is_overridden_by_unsupported_claims():
-    llm = FakeLLM(scripts([feedback_json(True, 9, ["made-up claim"]), feedback_json(True)]))
+    flagged = feedback_json(True, 9, ["Prototypes reach 900 Wh/kg."])
+    llm = FakeLLM(scripts([flagged, feedback_json(True)]))
     _, s = run(llm)
     assert s["revision_count"] == 1
     assert s["feedback"]["pass"] is True
@@ -130,3 +131,11 @@ def test_writer_outage_on_revision_keeps_previous_draft():
     _, s = run(llm)
     assert s["revision_count"] == 0 and s["final_text"].startswith("# Solid-State")
     assert [t["agent"] for t in s["trace"]][-2:] == ["writer", "editor"]
+
+
+def test_critic_flags_on_uncited_general_sentences_are_not_counted():
+    general = "Batteries slowly wear out with use. -- not supported by the facts"
+    llm = FakeLLM(scripts([feedback_json(True, 8, [general])]))
+    _, s = run(llm)
+    assert s["revision_count"] == 0 and s["feedback"]["pass"] is True
+    assert "1 general sentence(s) not counted" in s["trace"][-2]["note"]

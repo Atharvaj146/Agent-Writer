@@ -58,9 +58,25 @@ def citation_coverage(text: str) -> dict:
     }
 
 
-def auto_issues(draft: str, n_facts: int) -> list[str]:
+MIN_LENGTH = {"blog": 550, "x_thread": 5}  # words / posts (LinkedIn is capped, not padded)
+
+
+def length_issue(draft: str, fmt: str | None) -> str | None:
+    if fmt == "blog":
+        n = len(re.findall(r"\w+", strip_markdown(CITE.sub("", draft))))
+        if n < MIN_LENGTH["blog"]:
+            return (f"Too short: {n} words; the target is 600-900. Expand the explanation of "
+                    "each section (general explanation needs no citation).")
+    if fmt == "x_thread":
+        n = len([p for p in re.split(r"^\s*-{3,}\s*$", draft, flags=re.M) if p.strip()])
+        if n < MIN_LENGTH["x_thread"]:
+            return f"Too short: {n} posts; the target is 5-8."
+    return None
+
+
+def auto_issues(draft: str, n_facts: int, fmt: str | None = None) -> list[str]:
     """Cheap deterministic checks run before the LLM critic."""
-    issues = []
+    issues = [i for i in [length_issue(draft, fmt)] if i]
     bad = sorted({n for n in citations(draft) if n < 1 or n > n_facts})
     if bad:
         issues.append(f"Citations {bad} do not match any fact (valid: 1-{n_facts}).")

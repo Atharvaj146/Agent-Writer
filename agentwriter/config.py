@@ -53,10 +53,17 @@ DEFAULT_CHAINS: dict[str, list[str]] = {
         "openrouter:google/gemma-4-31b-it:free",
         "openrouter:meta/muse-ember-1.1:free",
     ],
+    # evaluation only. The judge must not be the writer (gpt-oss) or the critic (Qwen) family;
+    # the claim verifier must not be the critic that already approved pipeline C's claims.
+    # (free Gemma was rate-limited upstream on every call in Dec 2026; muse-ember spends its
+    # whole budget reasoning on long judging prompts)
     "judge": [
-        "openrouter:google/gemma-4-31b-it:free",
-        "groq:qwen/qwen3.8-27b",
-        "openrouter:meta/muse-ember-1.1:free",
+        "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+        "openrouter:nvidia/nemotron-3.5-super-vl:free",
+    ],
+    "verifier": [
+        "groq:openai/gpt-oss-20b",
+        "openrouter:nvidia/nemotron-3.5-super-vl:free",
     ],
 }
 
