@@ -33,3 +33,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Committed public/ matches the frontend source
+        run: |
+          if [ -n "$(git status --porcelain -- ../public)" ]; then
+            git status --porcelain -- ../public
+            echo "::error::public/ is out of date: run 'npm --prefix web run build' and commit public/"
+            exit 1
+          fi

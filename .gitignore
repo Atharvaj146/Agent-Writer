@@ -10,5 +10,4 @@ out/
 .claude/
 # frontend
 web/node_modules/
-/public/
 .vercel/

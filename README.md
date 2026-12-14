@@ -61,8 +61,10 @@ Tests (fake LLM, no network): `pytest && ruff check .` and `cd web && npm test &
 
 ## Deploy (Vercel, free Hobby plan)
 
-1. Import this GitHub repo at [vercel.com/new](https://vercel.com/new). `vercel.json` builds the
-   frontend into `public/` and deploys `app.py` (FastAPI) as a Python function.
+1. Import this GitHub repo at [vercel.com/new](https://vercel.com/new) as a single **FastAPI**
+   project (root `./`). `app.py` runs as a Python function; the built React app is committed in
+   `public/` and served by Vercel's CDN. After changing `web/`, run `npm --prefix web run build`
+   and commit `public/` (CI fails if you forget).
 2. Add environment variables `GROQ_API_KEY` and (optional) `OPENROUTER_API_KEY`.
 3. Deploy. Every push to `main` redeploys.
 

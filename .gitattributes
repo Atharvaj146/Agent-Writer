@@ -1,0 +1,2 @@
+# Built frontend (served by Vercel's CDN): keep Vite's exact bytes, no line-ending changes
+/public/** -text
