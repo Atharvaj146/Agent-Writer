@@ -1,8 +1,4 @@
-[project]
-name = "agentwriter"
-version = "0.1.0"
-description = "Multi-agent, fact-checked content writer (LangGraph)"
-requires-python = ">=3.11"
+# Tool config only. Dependencies live in requirements.txt (read by Vercel and CI).
 
 [tool.ruff]
 line-length = 100
@@ -13,4 +9,5 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"

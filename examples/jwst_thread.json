@@ -178,27 +178,43 @@
   {
    "n": 1,
    "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
-   "title": "James Webb Space Telescope - Wikipedia"
+   "title": "James Webb Space Telescope - Wikipedia",
+   "fact_ids": [
+    1
+   ]
   },
   {
    "n": 2,
    "url": "https://science.nrao.edu/facilities/alma/science_sustainability/hl-tau/view",
-   "title": "HL Tau — NRAO Science Site"
+   "title": "HL Tau — NRAO Science Site",
+   "fact_ids": [
+    3
+   ]
   },
   {
    "n": 3,
    "url": "https://arxiv.org/html/2403.00908v1",
-   "title": "JWST/NIRCam Imaging of Young Stellar Objects III: Detailed ..."
+   "title": "JWST/NIRCam Imaging of Young Stellar Objects III: Detailed ...",
+   "fact_ids": [
+    4
+   ]
   },
   {
    "n": 4,
    "url": "https://www.scientificamerican.com/article/the-james-webb-telescope-may-have-found-primordial-black-holes/",
-   "title": "The James Webb Telescope May Have Found Primordial Black ..."
+   "title": "The James Webb Telescope May Have Found Primordial Black ...",
+   "fact_ids": [
+    5,
+    6
+   ]
   },
   {
    "n": 5,
    "url": "https://arxiv.org/pdf/2407.07162",
-   "title": "Exploring a primordial solution for early black holes ..."
+   "title": "Exploring a primordial solution for early black holes ...",
+   "fact_ids": [
+    7
+   ]
   }
  ],
  "llm_calls": 6,
@@ -208,7 +224,7 @@
    "model": "groq:openai/gpt-oss-20b",
    "calls": 1,
    "tokens": 708,
-   "seconds": 0.86,
+   "seconds": 1.69,
    "cached": true,
    "note": "4 sections, 5 queries"
   },
@@ -226,7 +242,7 @@
    "model": "groq:openai/gpt-oss-120b",
    "calls": 1,
    "tokens": 1793,
-   "seconds": 0.0,
+   "seconds": 0.03,
    "cached": true,
    "note": "11 snippets from 7 pages -> 7 facts"
   },
@@ -235,7 +251,7 @@
    "model": "groq:openai/gpt-oss-120b",
    "calls": 1,
    "tokens": 1081,
-   "seconds": 0.0,
+   "seconds": 0.01,
    "cached": true,
    "note": "draft"
   },
@@ -244,7 +260,7 @@
    "model": "groq:qwen/qwen3.8-27b",
    "calls": 1,
    "tokens": 2100,
-   "seconds": 0.0,
+   "seconds": 0.02,
    "cached": true,
    "note": "score 5, 4 unsupported, revise"
   },
@@ -253,7 +269,7 @@
    "model": "groq:openai/gpt-oss-120b",
    "calls": 1,
    "tokens": 2050,
-   "seconds": 0.0,
+   "seconds": 0.02,
    "cached": true,
    "note": "revision 1"
   },
@@ -262,7 +278,7 @@
    "model": "groq:openai/gpt-oss-20b",
    "calls": 1,
    "tokens": 1804,
-   "seconds": 0.0,
+   "seconds": 0.02,
    "cached": true,
    "note": "score 8, 0 unsupported, pass"
   },

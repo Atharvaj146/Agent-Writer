@@ -184,22 +184,36 @@
   {
    "n": 1,
    "url": "https://benchlm.ai/best/small-language-models",
-   "title": "Best Small Language Models: Benchmarks Under 100B"
+   "title": "Best Small Language Models: Benchmarks Under 100B",
+   "fact_ids": [
+    5
+   ]
   },
   {
    "n": 2,
    "url": "https://diatoz.com/case-studies/on-prem-llm-deployment",
-   "title": "On-Premise Deployment of Open-Source LLM | DIATOZ"
+   "title": "On-Premise Deployment of Open-Source LLM | DIATOZ",
+   "fact_ids": [
+    2,
+    3
+   ]
   },
   {
    "n": 3,
    "url": "https://llmconfigurator.com/en/enterprise/on-premise-llm-deployment",
-   "title": "On-Premise LLM Deployment Guide — Production Architecture (2026)"
+   "title": "On-Premise LLM Deployment Guide — Production Architecture (2026)",
+   "fact_ids": [
+    1
+   ]
   },
   {
    "n": 4,
    "url": "https://www.labellerr.com/blog/best-small-language-models-under-10b-parameters/",
-   "title": "7 Best Small Language Models Under 10B Parameters in 2026"
+   "title": "7 Best Small Language Models Under 10B Parameters in 2026",
+   "fact_ids": [
+    6,
+    7
+   ]
   }
  ],
  "llm_calls": 6,
@@ -209,7 +223,7 @@
    "model": "groq:openai/gpt-oss-20b",
    "calls": 1,
    "tokens": 651,
-   "seconds": 0.85,
+   "seconds": 1.54,
    "cached": true,
    "note": "2 sections, 5 queries"
   },
@@ -227,7 +241,7 @@
    "model": "groq:openai/gpt-oss-120b",
    "calls": 1,
    "tokens": 1953,
-   "seconds": 0.0,
+   "seconds": 0.05,
    "cached": true,
    "note": "14 snippets from 7 pages -> 7 facts"
   },
@@ -236,7 +250,7 @@
    "model": "groq:openai/gpt-oss-120b",
    "calls": 1,
    "tokens": 967,
-   "seconds": 0.0,
+   "seconds": 0.02,
    "cached": true,
    "note": "draft"
   },
@@ -245,7 +259,7 @@
    "model": "groq:qwen/qwen3.8-27b",
    "calls": 1,
    "tokens": 1727,
-   "seconds": 0.0,
+   "seconds": 0.02,
    "cached": true,
    "note": "score 5, 3 unsupported, revise"
   },
@@ -254,7 +268,7 @@
    "model": "groq:openai/gpt-oss-120b",
    "calls": 1,
    "tokens": 1521,
-   "seconds": 0.0,
+   "seconds": 0.02,
    "cached": true,
    "note": "revision 1"
   },
@@ -263,7 +277,7 @@
    "model": "groq:openai/gpt-oss-20b",
    "calls": 1,
    "tokens": 1739,
-   "seconds": 0.0,
+   "seconds": 0.01,
    "cached": true,
    "note": "score 8, 0 unsupported, pass"
   },

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --color-ink-950: #07060d;
+  --color-ink-900: #0d0b18;
+  --color-ink-800: #15122a;
+  --color-ink-700: #211d3d;
+  --color-iris-300: #c4bcff;
+  --color-iris-400: #a597ff;
+  --color-iris-500: #8b7cff;
+  --color-iris-600: #6f5cf5;
+  --color-ember-300: #ffd19c;
+  --color-ember-400: #ffb35c;
+  --animate-aurora: aurora 22s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+}
+
+@keyframes aurora {
+  0% { transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(5%, 6%, 0) scale(1.15) rotate(12deg); }
+  100% { transform: translate3d(-3%, 8%, 0) scale(1.05) rotate(-8deg); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+:root { color-scheme: dark; }
+
+html, body, #root { min-height: 100%; }
+
+body {
+  @apply bg-ink-950 font-sans text-white/90 antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgb(139 124 255 / 0.4); }
+
+@layer components {
+  .glass {
+    @apply rounded-3xl border border-white/10 bg-white/[0.035] shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply rounded-3xl border border-white/10 bg-ink-900/80 shadow-[0_20px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur-2xl;
+  }
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-white placeholder:text-white/30 outline-none transition focus:border-iris-400/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-iris-500/15;
+  }
+  .label {
+    @apply mb-2 block text-xs font-medium uppercase tracking-[0.14em] text-white/45;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-iris-300 via-white to-ember-300 bg-clip-text text-transparent;
+  }
+  .shimmer-text {
+    background: linear-gradient(90deg, rgba(255,255,255,.45) 0%, #fff 50%, rgba(255,255,255,.45) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+}
+
+/* long-form preview typography */
+.prose-article { @apply text-[17px] leading-[1.75] text-white/80; }
+.prose-article h1 { @apply mb-6 font-display text-4xl leading-tight text-white md:text-5xl; }
+.prose-article h2 { @apply mt-10 mb-3 font-display text-3xl text-white; }
+.prose-article h3 { @apply mt-8 mb-2 text-lg font-semibold text-white; }
+.prose-article p { @apply my-4; }
+.prose-article ul { @apply my-4 list-disc space-y-2 pl-6; }
+.prose-article ol { @apply my-4 list-decimal space-y-2 pl-6; }
+.prose-article strong { @apply font-semibold text-white; }
+.prose-article blockquote { @apply border-l-2 border-iris-400/50 pl-4 italic text-white/70; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

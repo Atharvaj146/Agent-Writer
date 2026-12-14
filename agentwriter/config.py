@@ -97,4 +97,6 @@ def chain_for(role: str) -> list[ModelSpec]:
 
 
 def cache_dir() -> Path:
-    return Path(os.environ.get("AW_CACHE_DIR", ".cache"))
+    # serverless functions can only write to /tmp
+    default = "/tmp/agentwriter-cache" if os.environ.get("VERCEL") else ".cache"
+    return Path(os.environ.get("AW_CACHE_DIR", default))

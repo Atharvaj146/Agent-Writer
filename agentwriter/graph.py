@@ -30,7 +30,10 @@ def build_graph(llm: ChatLLM, searcher: Searcher, mode: Mode = "full", checkpoin
         g.add_node("planner", a.planner)
         g.add_node("approve_outline", a.approve_outline)
         g.add_node("researcher", a.researcher)
-        g.add_edge(START, "planner")
+        # a web request that already carries an approved outline skips the planner
+        g.add_conditional_edges(
+            START, lambda s: "approve_outline" if s.get("outline") else "planner",
+            ["planner", "approve_outline"])
         g.add_edge("planner", "approve_outline")
         g.add_edge("approve_outline", "researcher")
         g.add_edge("researcher", "writer")
@@ -43,8 +46,9 @@ def build_graph(llm: ChatLLM, searcher: Searcher, mode: Mode = "full", checkpoin
 
 
 def initial_state(topic: str, audience: str, fmt: str, tone: str = "informative",
-                  auto_approve: bool = False) -> WriterState:
-    return {
+                  auto_approve: bool = False, outline: dict | None = None,
+                  approval_note: str = "") -> WriterState:
+    state: WriterState = {
         "topic": topic.strip(),
         "audience": audience.strip() or "general readers",
         "format": fmt,  # type: ignore[typeddict-item]
@@ -54,3 +58,7 @@ def initial_state(topic: str, audience: str, fmt: str, tone: str = "informative"
         "llm_calls": 0,
         "trace": [],
     }
+    if outline:
+        state["outline"] = outline
+        state["approval_note"] = approval_note
+    return state

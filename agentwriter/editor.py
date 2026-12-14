@@ -28,7 +28,11 @@ def renumber_citations(text: str, facts: list[dict]) -> tuple[str, list[dict]]:
         url = fact["source_url"]
         if url not in order:
             order[url] = len(order) + 1
-            sources.append({"n": order[url], "url": url, "title": fact.get("title") or url})
+            sources.append({"n": order[url], "url": url, "title": fact.get("title") or url,
+                            "fact_ids": []})
+        src = sources[order[url] - 1]
+        if fact["id"] not in src["fact_ids"]:
+            src["fact_ids"].append(fact["id"])
         return f"[{order[url]}]"
 
     out = CITE.sub(repl, text)
@@ -38,8 +42,19 @@ def renumber_citations(text: str, facts: list[dict]) -> tuple[str, list[dict]]:
     return out, sources
 
 
-def _norm(text: str) -> str:
+def norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def claim_keys(claims: list[str]) -> list[str]:
+    """Normalized prefixes of the critic's quoted sentences (reason after ' -- ' dropped)."""
+    keys = [norm(CITE.sub("", c.split(" -- ")[0]))[:80] for c in claims]
+    return [k for k in keys if len(k) >= 20]
+
+
+def matches_claim(sentence: str, keys: list[str]) -> bool:
+    n = norm(CITE.sub("", sentence))
+    return any(k in n or (len(n) >= 20 and n in k) for k in keys)
 
 
 def drop_uncited_claims(text: str, claims: list[str]) -> tuple[str, int]:
@@ -47,8 +62,7 @@ def drop_uncited_claims(text: str, claims: list[str]) -> tuple[str, int]:
 
     Cited sentences are kept: the reader can check them against the source.
     """
-    keys = [_norm(CITE.sub("", c.split(" -- ")[0]))[:80] for c in claims]
-    keys = [k for k in keys if len(k) >= 20]
+    keys = claim_keys(claims)
     if not keys:
         return text, 0
     total = sum(len(re.split(r"(?<=[.!?])\s+", ln)) for ln in text.splitlines()
@@ -61,9 +75,7 @@ def drop_uncited_claims(text: str, claims: list[str]) -> tuple[str, int]:
         parts = re.split(r"(?<=[.!?])\s+", line)
         kept = []
         for part in parts:
-            n = _norm(part)
-            flagged = any(k in n or (len(n) >= 20 and n in k) for k in keys)
-            if flagged and not CITE.search(part):
+            if matches_claim(part, keys) and not CITE.search(part):
                 removed += 1
             else:
                 kept.append(part)

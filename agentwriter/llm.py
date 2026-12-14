@@ -23,7 +23,8 @@ from .config import MODEL_EXTRA, PROVIDERS, ModelSpec, cache_dir, chain_for
 
 log = logging.getLogger("agentwriter")
 T = TypeVar("T", bound=BaseModel)
-MAX_WAIT_S = 60.0  # longest per-minute rate-limit back-off we sit through
+# longest per-minute rate-limit back-off we sit through (shorter on serverless)
+MAX_WAIT_S = float(os.environ.get("AW_MAX_WAIT", "25" if os.environ.get("VERCEL") else "60"))
 
 
 @dataclass
@@ -120,6 +121,7 @@ class RouterLLM:
         cache: DiskCache | None = None,
         chains: dict[str, list[ModelSpec]] | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        deadline_s: float | None = None,
     ):
         self._factory = client_factory
         self._clients: dict[str, object] = {}
@@ -128,6 +130,8 @@ class RouterLLM:
         self._dead: set[str] = set()  # models exhausted for this process
         self._dead_providers: set[str] = set()  # provider-wide daily quota used up
         self._sleep = sleep
+        # never wait out a rate limit past this point (keeps web requests inside time limits)
+        self._deadline = time.monotonic() + deadline_s if deadline_s else None
 
     def available(self) -> bool:
         return any(os.environ.get(env) for _, env in PROVIDERS.values())
@@ -180,7 +184,9 @@ class RouterLLM:
                     wait = _retry_after(e)
                     log.warning("429 on %s (wait %s, try %d): %s", spec.key, wait, waits + 1,
                                 str(e)[:300])
-                    if waits < 3 and wait is not None and wait <= MAX_WAIT_S:
+                    in_time = self._deadline is None or (
+                        wait is not None and time.monotonic() + wait < self._deadline)
+                    if waits < 3 and wait is not None and wait <= MAX_WAIT_S and in_time:
                         waits += 1
                         self._sleep(wait + 0.5)
                         continue

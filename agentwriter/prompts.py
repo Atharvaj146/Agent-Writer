@@ -174,3 +174,31 @@ def condense(text: str, limit: int) -> list[dict]:
             f"headings. Return only the post.\n\n{text}",
         },
     ]
+
+
+FORMAT_NAMES = {"blog": "blog post", "linkedin": "LinkedIn post", "x_thread": "X thread"}
+
+
+def repurpose(piece: dict, target: str) -> list[dict]:
+    facts = piece.get("facts") or []
+    rules = (
+        "Use ONLY the numbered facts below for factual claims and keep their [n] citations "
+        "(fact numbers, as in the source piece). Do not add facts from your own knowledge."
+        if facts
+        else "Keep every claim general: no specific numbers, dates, names or citations."
+    )
+    msg = (
+        f"Repurpose this {FORMAT_NAMES[piece['format']]} into {FORMAT_RULES[target]}\n\n"
+        f"Topic: {piece['topic']}\nAudience: {piece['audience']}\nTone: {piece['tone']}\n\n"
+        f"{rules}\nAdapt the structure, hook and length to the new platform; do not just "
+        f"truncate the original.\n"
+    )
+    if facts:
+        msg += f"\nFacts:\n{_facts_block(facts)}\n"
+    msg += (f"\nSource piece:\n<<<\n{piece['draft']}\n>>>\n"
+            "\nReturn only the new content, no preamble.")
+    return [
+        {"role": "system", "content": "You are an expert content strategist who adapts "
+         "content across platforms while keeping every claim accurate and cited."},
+        {"role": "user", "content": msg},
+    ]

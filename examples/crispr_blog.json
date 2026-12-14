@@ -207,32 +207,51 @@
   {
    "n": 1,
    "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
-   "title": "CRISPR gene editing - Wikipedia"
+   "title": "CRISPR gene editing - Wikipedia",
+   "fact_ids": [
+    1
+   ]
   },
   {
    "n": 2,
    "url": "https://pubmed.ncbi.nlm.nih.gov/38440123/",
-   "title": "Factors affecting the cleavage efficiency of the CRISPR-Cas9 ..."
+   "title": "Factors affecting the cleavage efficiency of the CRISPR-Cas9 ...",
+   "fact_ids": [
+    2
+   ]
   },
   {
    "n": 3,
    "url": "https://en.wikipedia.org/wiki/Homology_directed_repair",
-   "title": "Homology directed repair - Wikipedia"
+   "title": "Homology directed repair - Wikipedia",
+   "fact_ids": [
+    3,
+    4
+   ]
   },
   {
    "n": 4,
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7347009/",
-   "title": "Rates of homology directed repair of CRISPR-Cas9 induced ..."
+   "title": "Rates of homology directed repair of CRISPR-Cas9 induced ...",
+   "fact_ids": [
+    6
+   ]
   },
   {
    "n": 5,
    "url": "https://www.nature.com/articles/s41586-026-11360-3",
-   "title": "Enabling CRISPR-mediated homology-directed repair in somatic ..."
+   "title": "Enabling CRISPR-mediated homology-directed repair in somatic ...",
+   "fact_ids": [
+    7
+   ]
   },
   {
    "n": 6,
    "url": "https://clinicalmetric.com/insights/crispr-gene-editing-clinical-trials-2026",
-   "title": "CRISPR Clinical Trials 2026: From Casgevy to Base Editing and ..."
+   "title": "CRISPR Clinical Trials 2026: From Casgevy to Base Editing and ...",
+   "fact_ids": [
+    5
+   ]
   }
  ],
  "llm_calls": 5,
@@ -242,7 +261,7 @@
    "model": "groq:openai/gpt-oss-20b",
    "calls": 2,
    "tokens": 1973,
-   "seconds": 0.92,
+   "seconds": 1.45,
    "cached": true,
    "note": "3 sections, 5 queries"
   },
@@ -260,7 +279,7 @@
    "model": "groq:openai/gpt-oss-120b",
    "calls": 1,
    "tokens": 2330,
-   "seconds": 0.0,
+   "seconds": 0.03,
    "cached": true,
    "note": "16 snippets from 10 pages -> 7 facts"
   },
@@ -269,7 +288,7 @@
    "model": "groq:openai/gpt-oss-120b",
    "calls": 1,
    "tokens": 1923,
-   "seconds": 0.0,
+   "seconds": 0.02,
    "cached": true,
    "note": "draft"
   },
@@ -278,8 +297,8 @@
    "model": "groq:openai/gpt-oss-120b",
    "calls": 1,
    "tokens": 2953,
-   "seconds": 15.64,
-   "cached": false,
+   "seconds": 0.02,
+   "cached": true,
    "note": "score 9, 0 unsupported, pass"
   },
   {

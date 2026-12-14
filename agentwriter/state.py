@@ -59,6 +59,7 @@ class WriterState(TypedDict, total=False):
     format: Format
     tone: str
     auto_approve: bool
+    approval_note: str  # set when the outline was approved outside the graph (web UI)
     # agent outputs
     outline: dict
     snippets: list[dict]  # {id, url, title, text}

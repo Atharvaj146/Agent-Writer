@@ -49,7 +49,8 @@ class Agents:
     # 2. Human checkpoint ------------------------------------------------------
     def approve_outline(self, s: WriterState) -> dict:
         if s.get("auto_approve"):
-            return {"trace": [_trace("human", [], time.perf_counter(), "auto-approved")]}
+            note = s.get("approval_note") or "auto-approved"
+            return {"trace": [_trace("human", [], time.perf_counter(), note)]}
         edited = interrupt({"outline": s["outline"]})  # pauses until resumed with an outline
         t0 = time.perf_counter()
         outline = Outline.model_validate(edited or s["outline"]).model_dump()
