@@ -60,7 +60,7 @@ def best_passages(text: str, query_terms: set[str], k: int = 2) -> list[str]:
 
 
 class WebSearcher:
-    def __init__(self, per_query: int = 3, max_pages: int = 8, timeout: float = 8.0,
+    def __init__(self, per_query: int = 3, max_pages: int = 8, timeout: float = 6.0,
                  max_snippets: int = 18):
         self.per_query = per_query
         self.max_pages = max_pages
@@ -82,11 +82,14 @@ class WebSearcher:
 
     # -- internals --
     def _search(self, queries: list[str], topic: str) -> list[dict]:
+        # Wikipedia + every search query run at once (they were ~3s each one after another);
+        # results are merged in a fixed order so the same queries give the same pages.
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            wiki = pool.submit(self._wikipedia, topic)
+            per_query = list(pool.map(self._ddg, queries))
         hits: dict[str, dict] = {}  # url -> {url, title, body}
-        for h in self._wikipedia(topic):
-            hits.setdefault(h["url"], h)
-        for q in queries:
-            for h in self._ddg(q):
+        for rows in [wiki.result(), *per_query]:
+            for h in rows:
                 hits.setdefault(h["url"], h)
         pages = list(hits.values())[: self.max_pages + 2]
         terms = _terms(topic + " " + " ".join(queries))
