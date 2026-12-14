@@ -1,5 +1,5 @@
 import type {
-  ExampleSummary, Format, Inputs, Outline, Piece, RunResult, StepEvent, TraceEntry,
+  ExampleSummary, Format, Inputs, Outline, Piece, RunResult, Source, StepEvent, TraceEntry,
 } from "./types";
 
 const KEY_STORAGE = "agentwriter.groqKey";
@@ -7,6 +7,11 @@ const KEY_STORAGE = "agentwriter.groqKey";
 export const getOwnKey = () => localStorage.getItem(KEY_STORAGE) ?? "";
 export const setOwnKey = (key: string) =>
   key ? localStorage.setItem(KEY_STORAGE, key.trim()) : localStorage.removeItem(KEY_STORAGE);
+
+const DEVTO_STORAGE = "agentwriter.devtoKey";
+export const getDevtoKey = () => localStorage.getItem(DEVTO_STORAGE) ?? "";
+export const setDevtoKey = (key: string) =>
+  key ? localStorage.setItem(DEVTO_STORAGE, key.trim()) : localStorage.removeItem(DEVTO_STORAGE);
 
 export class ApiError extends Error {
   constructor(public code: string, message: string, public retryAfter?: number) {
@@ -60,6 +65,14 @@ export const repurpose = (result: RunResult, target: Format) => {
     method: "POST", headers: headers(), body: JSON.stringify({ piece, target }),
   }).then((r) => asJson<Piece>(r));
 };
+
+/** Create a dev.to draft with the visitor's own dev.to key (sent only to our API, never stored). */
+export const publishDevto = (title: string, text: string, sources: Source[]) =>
+  fetch("/api/publish/devto", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-devto-key": getDevtoKey() },
+    body: JSON.stringify({ title, text, sources }),
+  }).then((r) => asJson<{ url: string; edit_url: string }>(r));
 
 export interface WriteHandlers {
   onStart?: (d: { run_id: string; budget: number; max_revisions: number }) => void;

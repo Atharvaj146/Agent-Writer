@@ -51,3 +51,25 @@ it("slugifies topics for filenames", () => {
   expect(slug("How CRISPR works?!")).toBe("how-crispr-works");
   expect(slug("???")).toBe("content");
 });
+
+describe("publishing helpers", () => {
+  const long = "https://example.com/" + "a".repeat(200);
+  it("counts links as 23 characters like X does", async () => {
+    const { xLength } = await import("./lib");
+    expect(xLength(`see ${long}`)).toBe(4 + 23);
+  });
+  it("packs source links into posts within 280 characters", async () => {
+    const { xLength, xSourcePosts } = await import("./lib");
+    const sources = Array.from({ length: 12 }, (_, i) => ({ n: i + 1, url: long, title: "" }));
+    const posts = xSourcePosts(sources);
+    expect(posts.length).toBeGreaterThan(1);
+    expect(posts[0].startsWith(`Sources 1/${posts.length}`)).toBe(true);
+    for (const p of posts) expect(xLength(p)).toBeLessThanOrEqual(280);
+    expect(posts.join("\n").match(/\[\d+\]/g)).toHaveLength(12);
+  });
+  it("builds pre-filled composer links", async () => {
+    const { linkedinIntent, xIntent } = await import("./lib");
+    expect(xIntent("a b&c")).toBe("https://x.com/intent/post?text=a%20b%26c");
+    expect(linkedinIntent("hi")).toContain("shareActive=true&text=hi");
+  });
+});

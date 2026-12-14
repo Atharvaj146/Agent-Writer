@@ -37,6 +37,9 @@ is still delivered, marked *not fact-checked*.
   fact-checker's verdict (supported / flagged / unchecked).
 - **Platform previews**: article, LinkedIn post card, X thread cards with character counters.
 - **Repurpose** a piece into the other two formats; copy or download Markdown.
+- **Publish**: "Share on LinkedIn" and "Start the thread on X" open each platform's composer
+  pre-filled (you review and post; no API keys or paid X API needed). Blogs go to **dev.to as a
+  private draft** with your own dev.to key, citations turned into source links.
 - **Bring your own key**: visitors can paste a free Groq key (kept in their browser, sent only
   with their own requests, never stored or logged) to get their own quota.
 - Per-IP rate limits, request IDs, JSON logs, security headers, typed API errors.
@@ -71,6 +74,7 @@ Tests (fake LLM, no network): `pytest && ruff check .` and `cd web && npm test &
 | POST | `/api/plan` | `{topic, audience, format, tone}` → outline |
 | POST | `/api/write` | approved outline → SSE: `start`, `active`, `step`, `result` \| `error` |
 | POST | `/api/repurpose` | finished piece + target format → new piece |
+| POST | `/api/publish/devto` | blog post → dev.to draft (visitor's key in `X-Devto-Key`) |
 | GET | `/api/examples[/{id}]` | saved runs |
 
 Interactive docs at `/api/docs`.

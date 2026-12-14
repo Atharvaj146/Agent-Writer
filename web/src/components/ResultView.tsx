@@ -7,6 +7,7 @@ import { download, FORMAT_META, host, slug, TRACE_TO_NODE, AGENTS } from "../lib
 import type { Format, Piece, RunResult, TraceEntry } from "../types";
 import ContentPreview, { type CiteTarget } from "./ContentPreview";
 import EvidencePanel from "./EvidencePanel";
+import PublishPanel from "./PublishPanel";
 import Scorecard from "./Scorecard";
 
 const LABEL = Object.fromEntries(AGENTS.map((a) => [a.node, a.label]));
@@ -158,6 +159,7 @@ export default function ResultView({ result, extras, planTrace, isExample, repur
 
         <aside className="space-y-5">
           <Scorecard piece={piece} feedback={feedback} seconds={seconds} calls={calls} isExample={isExample} repurposed={repurposed} />
+          <PublishPanel key={tab} piece={piece} title={result.outline?.title ?? result.topic} />
 
           <div className="glass p-5">
             <div className="label">Sources</div>

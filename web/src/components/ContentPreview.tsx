@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import { Check, Copy } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import Markdown from "react-markdown";
-import { citationClaims, linkCitations, tokenize } from "../lib";
+import { citationClaims, linkCitations, tokenize, xLength } from "../lib";
 import type { Claim, Piece } from "../types";
 
 export interface CiteTarget { n: number; claim?: Claim }
@@ -34,6 +35,17 @@ function RichText({ text, start, claims, onOpen }: {
         tk.t === "text" ? <span key={k}>{tk.v}</span>
           : <Chip key={k} n={tk.n} claim={claims[tk.i]} onOpen={onOpen} />)}
     </>
+  );
+}
+
+function CopyPost({ text, n }: { text: string; n: number }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button type="button" aria-label={`Copy post ${n}`} title="Copy this post"
+      onClick={async () => { await navigator.clipboard.writeText(text).catch(() => {}); setDone(true); setTimeout(() => setDone(false), 1500); }}
+      className="rounded-md p-1 text-white/35 transition hover:bg-white/10 hover:text-white">
+      {done ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
+    </button>
   );
 }
 
@@ -105,7 +117,10 @@ export default function ContentPreview({ piece, onOpen }: { piece: Piece; onOpen
             <div className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-ink-900/70 p-4">
               <div className="mb-1.5 flex items-center justify-between">
                 <span className="text-sm"><b className="text-white">You</b> <span className="text-white/35">@you</span></span>
-                <Counter n={post.length} max={280} />
+                <span className="flex items-center gap-1.5">
+                  <Counter n={xLength(post)} max={280} />
+                  <CopyPost text={post} n={i + 1} />
+                </span>
               </div>
               <p className="text-[15px] leading-relaxed text-white/85">
                 <RichText text={post} start={s} claims={claims} onOpen={onOpen} />

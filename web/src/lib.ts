@@ -1,4 +1,4 @@
-import type { Claim, ClaimStatus, Format, RunResult } from "./types";
+import type { Claim, ClaimStatus, Format, RunResult, Source } from "./types";
 
 export const AGENTS = [
   { node: "planner", label: "Planner", role: "Outlines the piece and drafts search queries" },
@@ -103,3 +103,33 @@ export function removeFromLibrary(id: string): LibraryItem[] {
   localStorage.setItem(LIB, JSON.stringify(items));
   return items;
 }
+
+// ---- publishing helpers ----
+const URL_RE = /https?:\/\/\S+/g;
+
+/** Length as X counts it: every link is 23 characters, whatever its real length. */
+export const xLength = (text: string) => text.replace(URL_RE, "x".repeat(23)).length;
+
+export const threadPosts = (text: string) => text.split(/\n\n+/).map((p) => p.trim()).filter(Boolean);
+
+/** Source links as extra X posts ("Sources 1/2 …"), each within 280 characters. */
+export function xSourcePosts(sources: Source[]): string[] {
+  const lines = sources.map((s) => `[${s.n}] ${s.url}`);
+  const posts: string[][] = [];
+  for (const line of lines) {
+    const cur = posts[posts.length - 1];
+    if (cur && xLength(["Sources 99/99", ...cur, line].join("\n")) <= 280) cur.push(line);
+    else posts.push([line]);
+  }
+  return posts.map((p, i) =>
+    [posts.length > 1 ? `Sources ${i + 1}/${posts.length}` : "Sources", ...p].join("\n"));
+}
+
+/** A LinkedIn post with its numbered sources underneath. */
+export const linkedinText = (text: string, sources: Source[]) =>
+  sources.length ? `${text}\n\nSources:\n${sources.map((s) => `[${s.n}] ${s.url}`).join("\n")}` : text;
+
+/** Open the platform's own composer, pre-filled: the user reviews and clicks Post there. */
+export const xIntent = (text: string) => `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
+export const linkedinIntent = (text: string) =>
+  `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text)}`;

@@ -1,7 +1,7 @@
 import { GitBranch, KeyRound, Library, ShieldCheck, Trash, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { getOwnKey, setOwnKey, type Health } from "../api";
+import { getDevtoKey, getOwnKey, setDevtoKey, setOwnKey, type Health } from "../api";
 import { FORMAT_META, type LibraryItem } from "../lib";
 
 export const REPO_URL = "https://github.com/Atharvaj146/Agent-Writer";
@@ -58,11 +58,14 @@ function Overlay({ open, onClose, children, side }: { open: boolean; onClose: ()
 
 export function SettingsModal({ open, onClose, onSaved }: { open: boolean; onClose: () => void; onSaved: () => void }) {
   const [key, setKey] = useState(getOwnKey());
-  const save = (k: string) => { setOwnKey(k); setKey(k); onSaved(); onClose(); };
+  const [devto, setDevto] = useState(getDevtoKey());
+  const save = (k: string, d: string) => {
+    setOwnKey(k); setKey(k); setDevtoKey(d); setDevto(d); onSaved(); onClose();
+  };
   return (
     <Overlay open={open} onClose={onClose}>
       <div className="flex items-start justify-between">
-        <h3 className="font-display text-3xl text-white">Use your own key</h3>
+        <h3 className="font-display text-3xl text-white">Your keys</h3>
         <button onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-white/50 hover:bg-white/10"><X className="h-5 w-5" /></button>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-white/55">
@@ -73,14 +76,18 @@ export function SettingsModal({ open, onClose, onSaved }: { open: boolean; onClo
       <label htmlFor="groq" className="label mt-5">Groq API key</label>
       <input id="groq" type="password" autoComplete="off" className="field font-mono text-sm" placeholder="gsk_…"
         value={key} onChange={(e) => setKey(e.target.value)} />
+      <label htmlFor="devto-settings" className="label mt-5">dev.to API key <span className="normal-case tracking-normal text-white/30">(optional, for blog drafts)</span></label>
+      <input id="devto-settings" type="password" autoComplete="off" className="field font-mono text-sm" placeholder="from dev.to → Settings → Extensions"
+        value={devto} onChange={(e) => setDevto(e.target.value)} />
       <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-white/40">
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300/70" />
-        Stored only in this browser (localStorage) and sent only to this app's API with your own requests.
+        Keys are stored only in this browser (localStorage) and sent only to this app's API with your own requests.
         The server never stores or logs it.
       </p>
       <div className="mt-6 flex justify-between gap-2">
-        <button onClick={() => save("")} className="rounded-xl px-4 py-2.5 text-sm text-white/50 hover:bg-white/5 hover:text-white">Remove key</button>
-        <button onClick={() => save(key)} disabled={key.trim().length > 0 && key.trim().length < 20}
+        <button onClick={() => save("", "")} className="rounded-xl px-4 py-2.5 text-sm text-white/50 hover:bg-white/5 hover:text-white">Remove keys</button>
+        <button onClick={() => save(key, devto)}
+          disabled={(key.trim().length > 0 && key.trim().length < 20) || (devto.trim().length > 0 && devto.trim().length < 16)}
           className="rounded-xl bg-white px-5 py-2.5 text-sm font-medium text-ink-950 hover:bg-white/90 disabled:opacity-40">Save</button>
       </div>
     </Overlay>

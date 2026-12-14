@@ -4,6 +4,7 @@
   POST /api/plan              topic -> outline (planner only; the browser is the checkpoint)
   POST /api/write             approved outline -> Server-Sent Events (active/step per agent)
   POST /api/repurpose         finished piece -> another format from the same facts
+  POST /api/publish/devto     blog post -> dev.to draft (visitor's own dev.to key)
   GET  /api/examples[/{id}]   saved runs (no quota used)
 
 Visitors may send their own Groq key in `X-Groq-Key`; it is used for that request only and
@@ -34,6 +35,7 @@ from .editor import export_markdown
 from .evidence import build_evidence
 from .graph import build_graph, initial_state
 from .llm import ChatLLM, LLMError, RouterLLM, _default_client_factory
+from .publish import DEVTO_KEY, PublishError, devto_draft
 from .repurpose import repurpose
 from .research import Searcher, WebSearcher
 from .state import Outline
@@ -84,6 +86,18 @@ class PieceIn(BaseModel):
 class RepurposeRequest(BaseModel):
     piece: PieceIn
     target: Format
+
+
+class SourceIn(BaseModel):
+    n: int
+    url: str = Field(max_length=2000)
+    title: str = Field(default="", max_length=500)
+
+
+class DevtoRequest(BaseModel):
+    title: str = Field(default="", max_length=300)
+    text: str = Field(min_length=1, max_length=100_000)
+    sources: list[SourceIn] = Field(default_factory=list, max_length=40)
 
 
 # --------------------------------------------------------------------------- helpers
@@ -279,6 +293,21 @@ def create_app(
 
         return StreamingResponse(events(), media_type="text/event-stream",
                                  headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
+
+    publish_limiter = RateLimiter(20)
+
+    @app.post("/api/publish/devto")
+    def publish_devto(req: DevtoRequest, request: Request):
+        key = (request.headers.get("x-devto-key") or "").strip()
+        if not DEVTO_KEY.match(key):
+            return error_body("no_devto_key", "Add your dev.to API key first.", 400)
+        if (wait := publish_limiter.check(client_ip(request))) is not None:
+            return error_body("rate_limited", "Too many drafts this hour. Try again later.", 429,
+                              retry_after=wait)
+        try:
+            return devto_draft(key, req.title, req.text, [s.model_dump() for s in req.sources])
+        except PublishError as e:
+            return error_body(e.code, e.message, e.status)
 
     @app.post("/api/repurpose")
     def repurpose_route(req: RepurposeRequest, request: Request):

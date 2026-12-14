@@ -152,3 +152,51 @@ def test_unknown_api_path_is_json_404(make_client):
     client, *_ = make_client()
     r = client.get("/api/nope")
     assert r.status_code == 404 and r.json()["error"]["code"] == "not_found"
+
+
+# ---- dev.to drafts (dev.to's API is faked: no network) ----
+class FakeResp:
+    def __init__(self, status, body):
+        self.status_code, self._body = status, body
+
+    def json(self):
+        return self._body
+
+
+DEVTO_BODY = {"title": "", "text": "# Batteries\n\nThey store energy [1]. Cells age [2][9].",
+              "sources": [{"n": 1, "url": "https://a.example", "title": "A"},
+                          {"n": 2, "url": "https://b.example", "title": "B"}]}
+DEVTO_KEY = {"x-devto-key": "devto-key-0123456789"}
+
+
+def test_devto_draft(make_client, monkeypatch):
+    sent = {}
+
+    def fake_post(url, **kw):
+        sent.update(kw, url=url)
+        return FakeResp(201, {"url": "https://dev.to/me/batteries-temp"})
+
+    monkeypatch.setattr("agentwriter.publish.requests.post", fake_post)
+    monkeypatch.setattr("agentwriter.publish.devto_draft.__defaults__", (fake_post,))
+    client, *_ = make_client()
+    r = client.post("/api/publish/devto", json=DEVTO_BODY, headers=DEVTO_KEY)
+    assert r.status_code == 200
+    assert r.json() == {"url": "https://dev.to/me/batteries-temp",
+                        "edit_url": "https://dev.to/me/batteries-temp/edit"}
+    article = sent["json"]["article"]
+    assert article["published"] is False and article["title"] == "Batteries"
+    body = article["body_markdown"]
+    assert "[[1]](https://a.example)" in body and "[[2]](https://b.example)" in body
+    assert "[9]" in body and "# Batteries" not in body  # unknown cite kept; H1 became the title
+    assert "1. [A](https://a.example)" in body
+    assert sent["headers"]["api-key"] == "devto-key-0123456789"
+
+
+def test_devto_needs_key_and_maps_errors(make_client, monkeypatch):
+    client, *_ = make_client()
+    assert client.post("/api/publish/devto", json=DEVTO_BODY).json()["error"]["code"] == \
+        "no_devto_key"
+    monkeypatch.setattr("agentwriter.publish.devto_draft.__defaults__",
+                        (lambda url, **kw: FakeResp(401, {"error": "unauthorized"}),))
+    r = client.post("/api/publish/devto", json=DEVTO_BODY, headers=DEVTO_KEY)
+    assert r.status_code == 401 and r.json()["error"]["code"] == "devto_auth"
